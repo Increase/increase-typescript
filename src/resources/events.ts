@@ -201,13 +201,18 @@ export interface Event {
    * - `loan_application.created` - Occurs whenever a Loan Application is created.
    * - `loan_application.updated` - Occurs whenever a Loan Application is updated.
    * - `loan_distribution.created` - Occurs whenever a Loan Distribution is created.
+   * - `loan_draw.created` - Occurs whenever a Loan Draw is created.
+   * - `loan_hold.created` - Occurs whenever a Loan Hold is created.
+   * - `loan_hold.updated` - Occurs whenever a Loan Hold is updated.
    * - `loan_obligation.created` - Occurs whenever a Loan Obligation is created.
    * - `loan_offer.created` - Occurs whenever a Loan Offer is created.
    * - `loan_offer.updated` - Occurs whenever a Loan Offer is updated.
+   * - `loan_payment.created` - Occurs whenever a Loan Payment is created.
    * - `loan_purchase_offer.created` - Occurs whenever a Loan Purchase Offer is
    *   created.
    * - `loan_purchase_offer.updated` - Occurs whenever a Loan Purchase Offer is
    *   updated.
+   * - `loan_statement.created` - Occurs whenever a Loan Statement is created.
    * - `lockbox.created` - Occurs whenever a Lockbox is created.
    * - `lockbox.updated` - Occurs whenever a Lockbox is updated.
    * - `lockbox_address.created` - Occurs whenever a Lockbox Address is created.
@@ -362,11 +367,16 @@ export interface Event {
     | 'loan_application.created'
     | 'loan_application.updated'
     | 'loan_distribution.created'
+    | 'loan_draw.created'
+    | 'loan_hold.created'
+    | 'loan_hold.updated'
     | 'loan_obligation.created'
     | 'loan_offer.created'
     | 'loan_offer.updated'
+    | 'loan_payment.created'
     | 'loan_purchase_offer.created'
     | 'loan_purchase_offer.updated'
+    | 'loan_statement.created'
     | 'lockbox.created'
     | 'lockbox.updated'
     | 'lockbox_address.created'
@@ -570,13 +580,18 @@ export interface UnwrapWebhookEvent {
    * - `loan_application.created` - Occurs whenever a Loan Application is created.
    * - `loan_application.updated` - Occurs whenever a Loan Application is updated.
    * - `loan_distribution.created` - Occurs whenever a Loan Distribution is created.
+   * - `loan_draw.created` - Occurs whenever a Loan Draw is created.
+   * - `loan_hold.created` - Occurs whenever a Loan Hold is created.
+   * - `loan_hold.updated` - Occurs whenever a Loan Hold is updated.
    * - `loan_obligation.created` - Occurs whenever a Loan Obligation is created.
    * - `loan_offer.created` - Occurs whenever a Loan Offer is created.
    * - `loan_offer.updated` - Occurs whenever a Loan Offer is updated.
+   * - `loan_payment.created` - Occurs whenever a Loan Payment is created.
    * - `loan_purchase_offer.created` - Occurs whenever a Loan Purchase Offer is
    *   created.
    * - `loan_purchase_offer.updated` - Occurs whenever a Loan Purchase Offer is
    *   updated.
+   * - `loan_statement.created` - Occurs whenever a Loan Statement is created.
    * - `lockbox.created` - Occurs whenever a Lockbox is created.
    * - `lockbox.updated` - Occurs whenever a Lockbox is updated.
    * - `lockbox_address.created` - Occurs whenever a Lockbox Address is created.
@@ -731,11 +746,16 @@ export interface UnwrapWebhookEvent {
     | 'loan_application.created'
     | 'loan_application.updated'
     | 'loan_distribution.created'
+    | 'loan_draw.created'
+    | 'loan_hold.created'
+    | 'loan_hold.updated'
     | 'loan_obligation.created'
     | 'loan_offer.created'
     | 'loan_offer.updated'
+    | 'loan_payment.created'
     | 'loan_purchase_offer.created'
     | 'loan_purchase_offer.updated'
+    | 'loan_statement.created'
     | 'lockbox.created'
     | 'lockbox.updated'
     | 'lockbox_address.created'
@@ -894,11 +914,16 @@ export namespace EventListParams {
       | 'loan_application.created'
       | 'loan_application.updated'
       | 'loan_distribution.created'
+      | 'loan_draw.created'
+      | 'loan_hold.created'
+      | 'loan_hold.updated'
       | 'loan_obligation.created'
       | 'loan_offer.created'
       | 'loan_offer.updated'
+      | 'loan_payment.created'
       | 'loan_purchase_offer.created'
       | 'loan_purchase_offer.updated'
+      | 'loan_statement.created'
       | 'lockbox.created'
       | 'lockbox.updated'
       | 'lockbox_address.created'
