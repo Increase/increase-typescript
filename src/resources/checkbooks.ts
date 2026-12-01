@@ -160,6 +160,8 @@ export interface Checkbook {
    * `checkbook`.
    */
   type: 'checkbook';
+
+  [k: string]: unknown;
 }
 
 export namespace Checkbook {
