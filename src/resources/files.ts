@@ -200,6 +200,9 @@ export interface File {
    * - `account_verification_letter` - An account verification letter.
    * - `funding_instructions` - Funding instructions.
    * - `hold_harmless_letter` - A Hold Harmless Letter.
+   * - `checkbook_leading_pages` - A document to be printed on pages at the front of
+   *   a Checkbook. This must be a PDF whose pages are all US letter size and all
+   *   have the same orientation.
    */
   purpose:
     | 'card_dispute_attachment'
@@ -234,7 +237,8 @@ export interface File {
     | 'proof_of_authorization_request_submission'
     | 'account_verification_letter'
     | 'funding_instructions'
-    | 'hold_harmless_letter';
+    | 'hold_harmless_letter'
+    | 'checkbook_leading_pages';
 
   /**
    * A constant representing the object's type. For this resource it will always be
@@ -293,6 +297,9 @@ export interface FileCreateParams {
    *   Report.
    * - `proof_of_authorization_request_submission` - A file containing additional
    *   evidence for a Proof of Authorization Request Submission.
+   * - `checkbook_leading_pages` - A document to be printed on pages at the front of
+   *   a Checkbook. This must be a PDF whose pages are all US letter size and all
+   *   have the same orientation.
    */
   purpose:
     | 'card_dispute_attachment'
@@ -314,7 +321,8 @@ export interface FileCreateParams {
     | 'document_request'
     | 'entity_supplemental_document'
     | 'unusual_activity_report_attachment'
-    | 'proof_of_authorization_request_submission';
+    | 'proof_of_authorization_request_submission'
+    | 'checkbook_leading_pages';
 
   /**
    * The description you choose to give the File.
@@ -404,6 +412,7 @@ export namespace FileListParams {
       | 'account_verification_letter'
       | 'funding_instructions'
       | 'hold_harmless_letter'
+      | 'checkbook_leading_pages'
     >;
   }
 }
