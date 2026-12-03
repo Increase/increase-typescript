@@ -117,6 +117,11 @@ export interface PhysicalCard {
   cardholder: PhysicalCard.Cardholder;
 
   /**
+   * The company name printed on the back of the physical card.
+   */
+  company_name: string | null;
+
+  /**
    * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
    * the Physical Card was created.
    */
@@ -165,8 +170,6 @@ export interface PhysicalCard {
    * `physical_card`.
    */
   type: 'physical_card';
-
-  [k: string]: unknown;
 }
 
 export namespace PhysicalCard {
@@ -410,6 +413,11 @@ export interface PhysicalCardCreateParams {
    * The details used to ship this physical card.
    */
   shipment: PhysicalCardCreateParams.Shipment;
+
+  /**
+   * The company name to print on the back of the physical card.
+   */
+  company_name?: string;
 
   /**
    * The physical card profile to use for this physical card. The latest default

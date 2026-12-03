@@ -33,6 +33,8 @@ import * as CardBalanceInquiriesAPI from './card-balance-inquiries';
 import { CardBalanceInquiries, CardBalanceInquiryCreateParams } from './card-balance-inquiries';
 import * as CardDisputesAPI from './card-disputes';
 import { CardDisputeActionParams, CardDisputes } from './card-disputes';
+import * as CardFinancialsAPI from './card-financials';
+import { CardFinancialCreateParams, CardFinancials } from './card-financials';
 import * as CardFuelConfirmationsAPI from './card-fuel-confirmations';
 import { CardFuelConfirmationCreateParams, CardFuelConfirmations } from './card-fuel-confirmations';
 import * as CardIncrementsAPI from './card-increments';
@@ -120,6 +122,7 @@ export class Simulations extends APIResource {
   );
   cardBalanceInquiries: CardBalanceInquiriesAPI.CardBalanceInquiries =
     new CardBalanceInquiriesAPI.CardBalanceInquiries(this._client);
+  cardFinancials: CardFinancialsAPI.CardFinancials = new CardFinancialsAPI.CardFinancials(this._client);
   cardAuthorizationExpirations: CardAuthorizationExpirationsAPI.CardAuthorizationExpirations =
     new CardAuthorizationExpirationsAPI.CardAuthorizationExpirations(this._client);
   cardSettlements: CardSettlementsAPI.CardSettlements = new CardSettlementsAPI.CardSettlements(this._client);
@@ -178,6 +181,7 @@ Simulations.InterestPayments = InterestPayments;
 Simulations.AccountRevenuePayments = AccountRevenuePayments;
 Simulations.CardAuthorizations = CardAuthorizations;
 Simulations.CardBalanceInquiries = CardBalanceInquiries;
+Simulations.CardFinancials = CardFinancials;
 Simulations.CardAuthorizationExpirations = CardAuthorizationExpirations;
 Simulations.CardSettlements = CardSettlements;
 Simulations.CardReversals = CardReversals;
@@ -233,6 +237,8 @@ export declare namespace Simulations {
     CardBalanceInquiries as CardBalanceInquiries,
     type CardBalanceInquiryCreateParams as CardBalanceInquiryCreateParams,
   };
+
+  export { CardFinancials as CardFinancials, type CardFinancialCreateParams as CardFinancialCreateParams };
 
   export {
     CardAuthorizationExpirations as CardAuthorizationExpirations,
