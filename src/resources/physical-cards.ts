@@ -117,6 +117,11 @@ export interface PhysicalCard {
   cardholder: PhysicalCard.Cardholder;
 
   /**
+   * The company name printed on the back of the physical card.
+   */
+  company_name: string | null;
+
+  /**
    * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
    * the Physical Card was created.
    */
@@ -165,8 +170,6 @@ export interface PhysicalCard {
    * `physical_card`.
    */
   type: 'physical_card';
-
-  [k: string]: unknown;
 }
 
 export namespace PhysicalCard {
@@ -412,6 +415,11 @@ export interface PhysicalCardCreateParams {
   shipment: PhysicalCardCreateParams.Shipment;
 
   /**
+   * The company name to print on the back of the physical card.
+   */
+  company_name?: string;
+
+  /**
    * The physical card profile to use for this physical card. The latest default
    * physical card profile will be used if not provided.
    */
@@ -458,9 +466,9 @@ export namespace PhysicalCardCreateParams {
 
     /**
      * When this physical card should be produced by the card printer. The default
-     * timeline is the day after the card printer receives the order, except for
-     * `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-     * production methods, please reach out to
+     * timeline is the day after the card printer receives the order for `usps` cards,
+     * and the same day for all other shipping methods. To use faster production
+     * methods, please reach out to
      * [support@increase.com](mailto:support@increase.com).
      *
      * - `next_day` - The physical card will be shipped one business day after the
