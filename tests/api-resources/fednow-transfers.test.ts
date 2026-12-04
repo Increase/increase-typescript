@@ -35,14 +35,16 @@ describe('resource fednowTransfers', () => {
       account_number: '987654321',
       creditor_address: {
         city: 'New York',
+        country: 'US',
         postal_code: '10045',
         state: 'NY',
         line1: '33 Liberty Street',
       },
       debtor_address: {
         city: 'x',
-        postal_code: '21029-9469',
-        state: 'xx',
+        country: 'x',
+        postal_code: 'postal_code',
+        state: 'state',
         line1: 'x',
       },
       external_account_id: 'external_account_id',
