@@ -766,6 +766,12 @@ Methods:
 
 - <code title="post /simulations/card_balance_inquiries">client.simulations.cardBalanceInquiries.<a href="./src/resources/simulations/card-balance-inquiries.ts">create</a>({ ...params }) -> CardPayment</code>
 
+## CardFinancials
+
+Methods:
+
+- <code title="post /simulations/card_financials">client.simulations.cardFinancials.<a href="./src/resources/simulations/card-financials.ts">create</a>({ ...params }) -> CardPayment</code>
+
 ## CardAuthorizationExpirations
 
 Methods:
