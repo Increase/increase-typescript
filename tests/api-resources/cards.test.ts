@@ -33,7 +33,7 @@ describe('resource cards', () => {
               {
                 interval: 'all_time',
                 settlement_amount: 0,
-                merchant_category_codes: [{ code: 'x' }],
+                merchant_category_codes: [{ code: '0253' }],
               },
             ],
           },
