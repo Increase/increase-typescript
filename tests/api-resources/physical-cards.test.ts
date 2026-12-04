@@ -51,6 +51,7 @@ describe('resource physicalCards', () => {
         method: 'usps',
         schedule: 'next_day',
       },
+      company_name: 'company_name',
       physical_card_profile_id: 'physical_card_profile_id',
     });
   });

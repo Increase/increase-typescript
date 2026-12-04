@@ -349,17 +349,22 @@ export namespace FednowTransfer {
     city: string | null;
 
     /**
+     * The ISO 3166, Alpha-2 country code.
+     */
+    country: string | null;
+
+    /**
      * The first line of the address.
      */
     line1: string | null;
 
     /**
-     * The ZIP code of the address.
+     * The postal code of the address.
      */
     postal_code: string | null;
 
     /**
-     * The address state.
+     * The state, province, or other subdivision of the address.
      */
     state: string | null;
   }
@@ -374,17 +379,22 @@ export namespace FednowTransfer {
     city: string | null;
 
     /**
+     * The ISO 3166, Alpha-2 country code.
+     */
+    country: string | null;
+
+    /**
      * The first line of the address.
      */
     line1: string | null;
 
     /**
-     * The ZIP code of the address.
+     * The postal code of the address.
      */
     postal_code: string | null;
 
     /**
-     * The address state.
+     * The state, province, or other subdivision of the address.
      */
     state: string | null;
   }
@@ -622,12 +632,21 @@ export namespace FednowTransferCreateParams {
     city: string;
 
     /**
-     * The postal code component of the address.
+     * The ISO 3166, Alpha-2 country code.
+     *
+     * Defaults to `US`.
+     */
+    country: string;
+
+    /**
+     * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+     * code.
      */
     postal_code: string;
 
     /**
-     * The US state component of the address.
+     * The state, province, or other subdivision of the address. For an address in the
+     * US, the two-letter state code.
      */
     state: string;
 
@@ -647,12 +666,21 @@ export namespace FednowTransferCreateParams {
     city: string;
 
     /**
-     * The postal code component of the address.
+     * The ISO 3166, Alpha-2 country code.
+     *
+     * Defaults to `US`.
+     */
+    country: string;
+
+    /**
+     * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+     * code.
      */
     postal_code: string;
 
     /**
-     * The US state component of the address.
+     * The state, province, or other subdivision of the address. For an address in the
+     * US, the two-letter state code.
      */
     state: string;
 

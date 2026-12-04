@@ -1156,6 +1156,9 @@ export namespace DeclinedTransaction {
          *   Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
          *   portion is included in the sales volume calculation with the exception of a
          *   Debit and Prepaid card transactions.
+         * - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+         *   charged to issuers and is based on the monthly sales volume on Business Credit
+         *   card transactions.
          * - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
          *   charged to issuers and is based on the monthly sales volume on Commercial and
          *   Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -1216,6 +1219,7 @@ export namespace DeclinedTransaction {
           | 'visa_corporate_acceptance_fee'
           | 'visa_consumer_debit_acceptance_fee'
           | 'visa_business_debit_acceptance_fee'
+          | 'visa_business_credit_acceptance_fee'
           | 'visa_purchasing_acceptance_fee'
           | 'visa_purchase_domestic'
           | 'visa_purchase_international'
