@@ -24,6 +24,7 @@ export {
 } from './card-authorizations';
 export { CardBalanceInquiries, type CardBalanceInquiryCreateParams } from './card-balance-inquiries';
 export { CardDisputes, type CardDisputeActionParams } from './card-disputes';
+export { CardFinancials, type CardFinancialCreateParams } from './card-financials';
 export { CardFuelConfirmations, type CardFuelConfirmationCreateParams } from './card-fuel-confirmations';
 export { CardIncrements, type CardIncrementCreateParams } from './card-increments';
 export {
@@ -34,6 +35,7 @@ export { CardRefunds, type CardRefundCreateParams } from './card-refunds';
 export { CardReversals, type CardReversalCreateParams } from './card-reversals';
 export { CardSettlements, type CardSettlementCreateParams } from './card-settlements';
 export { CardTokens, type CardTokenCreateParams } from './card-tokens';
+export { CardValidations, type CardValidationCreateParams } from './card-validations';
 export {
   CheckDeposits,
   type CheckDepositAdjustmentParams,

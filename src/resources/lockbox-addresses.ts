@@ -172,6 +172,19 @@ export interface LockboxAddressCreateParams {
    */
   description?: string;
 
+  /**
+   * The two-letter United States Postal Service (USPS) abbreviation for the state
+   * the Lockbox Address should be located in.
+   *
+   * - `TX` - Texas
+   * - `CA` - California
+   * - `GA` - Georgia
+   * - `FL` - Florida
+   * - `DC` - District of Columbia
+   * - `IN` - Indiana
+   */
+  state?: 'TX' | 'CA' | 'GA' | 'FL' | 'DC' | 'IN';
+
   [k: string]: unknown;
 }
 
