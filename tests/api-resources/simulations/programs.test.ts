@@ -23,7 +23,7 @@ describe('resource programs', () => {
     await client.simulations.programs.create({
       name: 'For Benefit Of',
       bank: 'core_bank',
-      lending_maximum_extendable_credit: 0,
+      lending_maximum_extendable_credit: 1,
       loan_accounts_require_loan_offers: true,
       reserve_account_id: 'reserve_account_id',
     });
