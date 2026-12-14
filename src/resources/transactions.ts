@@ -220,6 +220,10 @@ export namespace Transaction {
      *   `uk_faster_payment_system_transfer_acceptance` object.
      * - `sepa_instant_transfer_acceptance` - SEPA Instant Transfer Acceptance: details
      *   will be under the `sepa_instant_transfer_acceptance` object.
+     * - `loan_purchase` - Loan Purchase Offer Purchase: details will be under the
+     *   `loan_purchase` object.
+     * - `loan_distribution` - Loan Distribution: details will be under the
+     *   `loan_distribution` object.
      * - `other` - The Transaction was made for an undocumented or deprecated reason.
      */
     category:
@@ -265,6 +269,8 @@ export namespace Transaction {
       | 'blockchain_offramp_transfer_settlement'
       | 'uk_faster_payment_system_transfer_acceptance'
       | 'sepa_instant_transfer_acceptance'
+      | 'loan_purchase'
+      | 'loan_distribution'
       | 'other';
 
     /**
@@ -559,6 +565,22 @@ export namespace Transaction {
      * user and Increase. See the `reason` attribute for more information.
      */
     internal_source?: Source.InternalSource | null;
+
+    /**
+     * A Loan Distribution object. This field will be present in the JSON response if
+     * and only if `category` is equal to `loan_distribution`. A Loan Distribution
+     * returns collected funds on purchased receivables to the owner of those
+     * receivables.
+     */
+    loan_distribution?: Source.LoanDistribution | null;
+
+    /**
+     * A Loan Purchase Offer Purchase object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+     * Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+     * moves the funds out of the source Account.
+     */
+    loan_purchase?: Source.LoanPurchase | null;
 
     /**
      * If the category of this Transaction source is equal to `other`, this field will
@@ -6485,6 +6507,85 @@ export namespace Transaction {
     }
 
     /**
+     * A Loan Distribution object. This field will be present in the JSON response if
+     * and only if `category` is equal to `loan_distribution`. A Loan Distribution
+     * returns collected funds on purchased receivables to the owner of those
+     * receivables.
+     */
+    export interface LoanDistribution {
+      /**
+       * The Loan Distribution identifier.
+       */
+      id: string;
+
+      /**
+       * The amount of the distribution in the minor unit of the currency. For dollars,
+       * this is cents.
+       */
+      amount: number;
+
+      /**
+       * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+       * the Loan Distribution was created.
+       */
+      created_at: string;
+
+      /**
+       * The identifier of the Account the funds were distributed to.
+       */
+      destination_account_id: string;
+
+      /**
+       * The identifier of the loan Account the distribution relates to.
+       */
+      loan_account_id: string;
+
+      /**
+       * The identifier of the Transaction created on the destination Account.
+       */
+      transaction_id: string | null;
+
+      /**
+       * A constant representing the object's type. For this resource it will always be
+       * `loan_distribution`.
+       */
+      type: 'loan_distribution';
+
+      [k: string]: unknown;
+    }
+
+    /**
+     * A Loan Purchase Offer Purchase object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+     * Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+     * moves the funds out of the source Account.
+     */
+    export interface LoanPurchase {
+      /**
+       * The identifier of the Loan Purchase Offer that was purchased.
+       */
+      loan_purchase_offer_id: string;
+
+      /**
+       * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+       * the Loan Purchase Offer was purchased.
+       */
+      purchased_at: string;
+
+      /**
+       * The identifier of the Account that funded the purchase.
+       */
+      source_account_id: string;
+
+      /**
+       * The identifier of the Transaction created on the source Account.
+       */
+      transaction_id: string;
+
+      [k: string]: unknown;
+    }
+
+    /**
      * If the category of this Transaction source is equal to `other`, this field will
      * contain an empty object, otherwise it will contain null.
      */
@@ -6714,6 +6815,8 @@ export namespace TransactionListParams {
       | 'blockchain_offramp_transfer_settlement'
       | 'uk_faster_payment_system_transfer_acceptance'
       | 'sepa_instant_transfer_acceptance'
+      | 'loan_purchase'
+      | 'loan_distribution'
       | 'other'
     >;
   }
