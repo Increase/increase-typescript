@@ -230,6 +230,12 @@ export interface CheckTransfer {
   physical_check: CheckTransfer.PhysicalCheck | null;
 
   /**
+   * If the check cannot be delivered and is returned to an Increase-managed return
+   * address, this will contain additional details.
+   */
+  returned_to_sender: CheckTransfer.ReturnedToSender | null;
+
+  /**
    * The routing number printed on the check.
    */
   routing_number: string;
@@ -658,6 +664,19 @@ export namespace CheckTransfer {
        */
       postal_code: string;
     }
+  }
+
+  /**
+   * If the check cannot be delivered and is returned to an Increase-managed return
+   * address, this will contain additional details.
+   */
+  export interface ReturnedToSender {
+    /**
+     * A scan of the returned check and its envelope. Occasionally, this will include
+     * information related to a forwarding address or alternate instructions to process
+     * the payment.
+     */
+    scan_file_id: string;
   }
 
   /**
