@@ -182,8 +182,9 @@ export interface LockboxAddressCreateParams {
    * - `FL` - Florida
    * - `DC` - District of Columbia
    * - `IN` - Indiana
+   * - `NC` - North Carolina
    */
-  state?: 'TX' | 'CA' | 'GA' | 'FL' | 'DC' | 'IN';
+  state?: 'TX' | 'CA' | 'GA' | 'FL' | 'DC' | 'IN' | 'NC';
 
   [k: string]: unknown;
 }

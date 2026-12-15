@@ -475,6 +475,9 @@ export namespace RealTimePaymentsRequestForPayment {
      * - `instructed_agent_signed_off` - The destination financial institution is
      *   currently signed off of Real-Time Payments. Corresponds to the Real-Time
      *   Payments reason code "9910".
+     * - `instructed_agent_suspended` - The destination financial institution is
+     *   currently suspended from Real-Time Payments. Corresponds to the Real-Time
+     *   Payments reason code "9947".
      * - `processing_error` - The transfer was rejected due to an internal Increase
      *   issue. We have been notified.
      * - `other` - Some other error or issue has occurred.
@@ -499,6 +502,7 @@ export namespace RealTimePaymentsRequestForPayment {
       | 'recipient_connection_not_available'
       | 'real_time_payments_suspended'
       | 'instructed_agent_signed_off'
+      | 'instructed_agent_suspended'
       | 'processing_error'
       | 'other';
 

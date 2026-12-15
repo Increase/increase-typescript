@@ -249,10 +249,10 @@ export namespace Account {
      *
      * - `balance` - The borrower must pay the full balance of the loan at the end of
      *   the statement period.
-     * - `interest_until_maturity` - The borrower must pay the accrued interest at the
-     *   end of the statement period.
      */
-    statement_payment_type: 'balance' | 'interest_until_maturity';
+    statement_payment_type: 'balance';
+
+    [k: string]: unknown;
   }
 }
 
@@ -403,10 +403,8 @@ export namespace AccountCreateParams {
      *
      * - `balance` - The borrower must pay the full balance of the loan at the end of
      *   the statement period.
-     * - `interest_until_maturity` - The borrower must pay the accrued interest at the
-     *   end of the statement period.
      */
-    statement_payment_type?: 'balance' | 'interest_until_maturity';
+    statement_payment_type?: 'balance';
 
     [k: string]: unknown;
   }
