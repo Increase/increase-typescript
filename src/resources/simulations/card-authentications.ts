@@ -76,7 +76,7 @@ export class CardAuthentications extends APIResource {
 
 export interface CardAuthenticationCreateParams {
   /**
-   * The identifier of the Card to be authorized.
+   * The identifier of the Card to be authenticated.
    */
   card_id: string;
 

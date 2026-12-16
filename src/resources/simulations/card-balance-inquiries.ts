@@ -30,7 +30,7 @@ export interface CardBalanceInquiryCreateParams {
   balance?: number;
 
   /**
-   * The identifier of the Card to be authorized.
+   * The identifier of the Card to make the balance inquiry on.
    */
   card_id?: string;
 
@@ -95,7 +95,7 @@ export interface CardBalanceInquiryCreateParams {
     | 'suspected_fraud';
 
   /**
-   * The identifier of the Digital Wallet Token to be authorized.
+   * The identifier of the Digital Wallet Token to make the balance inquiry on.
    */
   digital_wallet_token_id?: string;
 
@@ -151,7 +151,7 @@ export interface CardBalanceInquiryCreateParams {
   network_risk_score?: number;
 
   /**
-   * The identifier of the Physical Card to be authorized.
+   * The identifier of the Physical Card to make the balance inquiry on.
    */
   physical_card_id?: string;
 

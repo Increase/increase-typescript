@@ -85,7 +85,7 @@ export interface CheckDeposit {
 
   /**
    * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-   * the transfer was created.
+   * the Check Deposit was created.
    */
   created_at: string;
 

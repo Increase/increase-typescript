@@ -70,7 +70,7 @@ export interface DeclinedTransaction {
 
   /**
    * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date on which the
-   * Transaction occurred.
+   * Declined Transaction occurred.
    */
   created_at: string;
 
@@ -200,8 +200,8 @@ export namespace DeclinedTransaction {
     inbound_real_time_payments_transfer_decline?: Source.InboundRealTimePaymentsTransferDecline | null;
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will
-     * contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an
+     * empty object, otherwise it will contain null.
      */
     other?: Source.Other | null;
 
@@ -947,6 +947,13 @@ export namespace DeclinedTransaction {
             | null;
 
           /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          fleet: Visa.Fleet | null;
+
+          /**
            * The method used to enter the cardholder's primary account number and card
            * expiration date.
            *
@@ -1045,6 +1052,25 @@ export namespace DeclinedTransaction {
             | 'no_capability'
             | null;
         }
+
+        export namespace Visa {
+          /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          export interface Fleet {
+            /**
+             * The driver or vehicle identifier entered at the terminal.
+             */
+            driver_or_vehicle_identifier: string | null;
+
+            /**
+             * The odometer reading entered at the terminal.
+             */
+            odometer_reading: number | null;
+          }
+        }
       }
 
       /**
@@ -1090,8 +1116,8 @@ export namespace DeclinedTransaction {
         created_at: string;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-         * reimbursement.
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+         * currency.
          *
          * - `USD` - US Dollar (USD)
          */
@@ -1645,8 +1671,8 @@ export namespace DeclinedTransaction {
     }
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will
-     * contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an
+     * empty object, otherwise it will contain null.
      */
     export interface Other {}
 

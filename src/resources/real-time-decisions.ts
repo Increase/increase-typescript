@@ -59,7 +59,7 @@ export interface RealTimeDecision {
   card_authentication: RealTimeDecision.CardAuthentication | null;
 
   /**
-   * Fields related to a 3DS authentication attempt.
+   * Fields related to a 3DS authentication challenge.
    */
   card_authentication_challenge: RealTimeDecision.CardAuthenticationChallenge | null;
 
@@ -556,7 +556,7 @@ export namespace RealTimeDecision {
   }
 
   /**
-   * Fields related to a 3DS authentication attempt.
+   * Fields related to a 3DS authentication challenge.
    */
   export interface CardAuthenticationChallenge {
     /**
@@ -565,7 +565,7 @@ export namespace RealTimeDecision {
     account_id: string;
 
     /**
-     * The identifier of the Card that is being tokenized.
+     * The identifier of the Card that is being authenticated.
      */
     card_id: string;
 
@@ -1205,6 +1205,13 @@ export namespace RealTimeDecision {
           | null;
 
         /**
+         * Fleet details reported by the merchant with the authorization request. The
+         * quantity and type of fuel are not known until fueling completes and are reported
+         * on the Card Fuel Confirmation and Card Settlement.
+         */
+        fleet: Visa.Fleet | null;
+
+        /**
          * The method used to enter the cardholder's primary account number and card
          * expiration date.
          *
@@ -1302,6 +1309,25 @@ export namespace RealTimeDecision {
           | 'contactless_only'
           | 'no_capability'
           | null;
+      }
+
+      export namespace Visa {
+        /**
+         * Fleet details reported by the merchant with the authorization request. The
+         * quantity and type of fuel are not known until fueling completes and are reported
+         * on the Card Fuel Confirmation and Card Settlement.
+         */
+        export interface Fleet {
+          /**
+           * The driver or vehicle identifier entered at the terminal.
+           */
+          driver_or_vehicle_identifier: string | null;
+
+          /**
+           * The odometer reading entered at the terminal.
+           */
+          odometer_reading: number | null;
+        }
       }
     }
 
@@ -1498,7 +1524,7 @@ export namespace RealTimeDecision {
    */
   export interface CardBalanceInquiry {
     /**
-     * The identifier of the Account the authorization will debit.
+     * The identifier of the Account the card belongs to.
      */
     account_id: string;
 
@@ -1516,12 +1542,12 @@ export namespace RealTimeDecision {
     approval: CardBalanceInquiry.Approval | null;
 
     /**
-     * The identifier of the Card that is being authorized.
+     * The identifier of the Card whose balance is being inquired.
      */
     card_id: string;
 
     /**
-     * Whether or not the authorization was approved.
+     * Whether or not the balance inquiry was approved.
      *
      * - `approve` - Approve the authorization.
      * - `decline` - Decline the authorization.
@@ -1602,8 +1628,8 @@ export namespace RealTimeDecision {
     terminal_id: string | null;
 
     /**
-     * The identifier of the Card Payment this authorization will belong to. Available
-     * in the API once the card authorization has completed.
+     * The identifier of the Card Payment this balance inquiry will belong to.
+     * Available in the API once the balance inquiry has completed.
      */
     upcoming_card_payment_id: string;
 
@@ -1947,6 +1973,13 @@ export namespace RealTimeDecision {
           | null;
 
         /**
+         * Fleet details reported by the merchant with the authorization request. The
+         * quantity and type of fuel are not known until fueling completes and are reported
+         * on the Card Fuel Confirmation and Card Settlement.
+         */
+        fleet: Visa.Fleet | null;
+
+        /**
          * The method used to enter the cardholder's primary account number and card
          * expiration date.
          *
@@ -2044,6 +2077,25 @@ export namespace RealTimeDecision {
           | 'contactless_only'
           | 'no_capability'
           | null;
+      }
+
+      export namespace Visa {
+        /**
+         * Fleet details reported by the merchant with the authorization request. The
+         * quantity and type of fuel are not known until fueling completes and are reported
+         * on the Card Fuel Confirmation and Card Settlement.
+         */
+        export interface Fleet {
+          /**
+           * The driver or vehicle identifier entered at the terminal.
+           */
+          driver_or_vehicle_identifier: string | null;
+
+          /**
+           * The odometer reading entered at the terminal.
+           */
+          odometer_reading: number | null;
+        }
       }
     }
 
