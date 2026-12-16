@@ -52,7 +52,7 @@ export interface ProgramCreateParams {
   loan_accounts_require_loan_offers?: boolean;
 
   /**
-   * The identifier of the Account the Program should be added to.
+   * The identifier of the Account to use as the Program's reserve account.
    */
   reserve_account_id?: string;
 

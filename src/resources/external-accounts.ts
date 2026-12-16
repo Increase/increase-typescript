@@ -161,7 +161,7 @@ export interface ExternalAccountCreateParams {
   account_number: string;
 
   /**
-   * The name you choose for the Account.
+   * The description you choose to give the external account.
    */
   description: string;
 

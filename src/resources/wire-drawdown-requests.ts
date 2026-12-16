@@ -162,7 +162,7 @@ export interface WireDrawdownRequest {
 
   /**
    * If the recipient fulfills the drawdown request by sending funds, then this will
-   * be the identifier of the corresponding Transaction.
+   * be the identifier of the corresponding Inbound Wire Transfer.
    */
   fulfillment_inbound_wire_transfer_id: string | null;
 

@@ -77,7 +77,7 @@ export interface DigitalWalletTokenRequestCreateResponse {
 
 export interface DigitalWalletTokenRequestCreateParams {
   /**
-   * The identifier of the Card to be authorized.
+   * The identifier of the Card to be added to a digital wallet.
    */
   card_id: string;
 }

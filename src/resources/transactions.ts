@@ -224,6 +224,10 @@ export namespace Transaction {
      *   `loan_purchase` object.
      * - `loan_distribution` - Loan Distribution: details will be under the
      *   `loan_distribution` object.
+     * - `loan_draw` - Loan Draw Account Settlement: details will be under the
+     *   `loan_draw` object.
+     * - `loan_payment` - Loan Payment Account Settlement: details will be under the
+     *   `loan_payment` object.
      * - `other` - The Transaction was made for an undocumented or deprecated reason.
      */
     category:
@@ -271,6 +275,8 @@ export namespace Transaction {
       | 'sepa_instant_transfer_acceptance'
       | 'loan_purchase'
       | 'loan_distribution'
+      | 'loan_draw'
+      | 'loan_payment'
       | 'other';
 
     /**
@@ -575,6 +581,20 @@ export namespace Transaction {
     loan_distribution?: Source.LoanDistribution | null;
 
     /**
+     * A Loan Draw Account Settlement object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+     * Settlement is created when a Loan Draw deposits funds into an Account.
+     */
+    loan_draw?: { [key: string]: unknown } | null;
+
+    /**
+     * A Loan Payment Account Settlement object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_payment`. A Loan Payment
+     * Account Settlement is created when a Loan Payment moves funds out of an Account.
+     */
+    loan_payment?: { [key: string]: unknown } | null;
+
+    /**
      * A Loan Purchase Offer Purchase object. This field will be present in the JSON
      * response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
      * Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -583,8 +603,8 @@ export namespace Transaction {
     loan_purchase?: Source.LoanPurchase | null;
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will
-     * contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an
+     * empty object, otherwise it will contain null.
      */
     other?: Source.Other | null;
 
@@ -684,8 +704,8 @@ export namespace Transaction {
      */
     export interface AccountTransferIntention {
       /**
-       * The pending amount in the minor unit of the transaction's currency. For dollars,
-       * for example, this is cents.
+       * The amount in the minor unit of the transaction's currency. For dollars, for
+       * example, this is cents.
        */
       amount: number;
 
@@ -713,7 +733,7 @@ export namespace Transaction {
       source_account_id: string;
 
       /**
-       * The identifier of the Account Transfer that led to this Pending Transaction.
+       * The identifier of the Account Transfer that led to this Transaction.
        */
       transfer_id: string;
 
@@ -794,7 +814,7 @@ export namespace Transaction {
 
       /**
        * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-       * the transfer was created.
+       * the return was created.
        */
       created_at: string;
 
@@ -1301,8 +1321,8 @@ export namespace Transaction {
       additional_amounts: CardFinancial.AdditionalAmounts;
 
       /**
-       * The pending amount in the minor unit of the transaction's currency. For dollars,
-       * for example, this is cents.
+       * The amount in the minor unit of the transaction's currency. For dollars, for
+       * example, this is cents.
        */
       amount: number;
 
@@ -1398,7 +1418,7 @@ export namespace Transaction {
       physical_card_id: string | null;
 
       /**
-       * The pending amount in the minor unit of the transaction's presentment currency.
+       * The amount in the minor unit of the transaction's presentment currency.
        */
       presentment_amount: number;
 
@@ -1803,6 +1823,13 @@ export namespace Transaction {
             | null;
 
           /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          fleet: Visa.Fleet | null;
+
+          /**
            * The method used to enter the cardholder's primary account number and card
            * expiration date.
            *
@@ -1901,6 +1928,25 @@ export namespace Transaction {
             | 'no_capability'
             | null;
         }
+
+        export namespace Visa {
+          /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          export interface Fleet {
+            /**
+             * The driver or vehicle identifier entered at the terminal.
+             */
+            driver_or_vehicle_identifier: string | null;
+
+            /**
+             * The odometer reading entered at the terminal.
+             */
+            odometer_reading: number | null;
+          }
+        }
       }
 
       /**
@@ -1946,8 +1992,8 @@ export namespace Transaction {
         created_at: string;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-         * reimbursement.
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+         * currency.
          *
          * - `USD` - US Dollar (USD)
          */
@@ -2456,7 +2502,7 @@ export namespace Transaction {
         acquirer_business_id: string;
 
         /**
-         * A globally unique identifier for this settlement.
+         * A globally unique identifier for this refund.
          */
         acquirer_reference_number: string;
 
@@ -2515,7 +2561,7 @@ export namespace Transaction {
         national_tax_amount: number | null;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
          * assessed.
          */
         national_tax_currency: string | null;
@@ -3664,8 +3710,8 @@ export namespace Transaction {
         created_at: string;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-         * reimbursement.
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+         * currency.
          *
          * - `USD` - US Dollar (USD)
          */
@@ -3963,7 +4009,7 @@ export namespace Transaction {
       network: 'visa' | 'pulse';
 
       /**
-       * Network-specific identifiers for this refund.
+       * Network-specific identifiers for this settlement.
        */
       network_identifiers: CardSettlement.NetworkIdentifiers;
 
@@ -4095,7 +4141,7 @@ export namespace Transaction {
       }
 
       /**
-       * Network-specific identifiers for this refund.
+       * Network-specific identifiers for this settlement.
        */
       export interface NetworkIdentifiers {
         /**
@@ -4164,7 +4210,7 @@ export namespace Transaction {
         national_tax_amount: number | null;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
          * assessed.
          */
         national_tax_currency: string | null;
@@ -5313,8 +5359,8 @@ export namespace Transaction {
         created_at: string;
 
         /**
-         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-         * reimbursement.
+         * The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+         * currency.
          *
          * - `USD` - US Dollar (USD)
          */
@@ -6602,8 +6648,8 @@ export namespace Transaction {
     }
 
     /**
-     * If the category of this Transaction source is equal to `other`, this field will
-     * contain an empty object, otherwise it will contain null.
+     * If the category of this object is equal to `other`, this field will contain an
+     * empty object, otherwise it will contain null.
      */
     export interface Other {}
 
@@ -6833,6 +6879,8 @@ export namespace TransactionListParams {
       | 'sepa_instant_transfer_acceptance'
       | 'loan_purchase'
       | 'loan_distribution'
+      | 'loan_draw'
+      | 'loan_payment'
       | 'other'
     >;
   }

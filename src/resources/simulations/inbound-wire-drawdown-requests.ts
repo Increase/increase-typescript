@@ -102,7 +102,8 @@ export interface InboundWireDrawdownRequestCreateParams {
   debtor_address_line2?: string;
 
   /**
-   * A free-form address field set by the sender.
+   * A free-form address field set by the sender representing the third line of the
+   * debtor's address.
    */
   debtor_address_line3?: string;
 
