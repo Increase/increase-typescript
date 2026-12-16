@@ -365,6 +365,12 @@ import {
   RoutingNumbers,
 } from './resources/routing-numbers';
 import {
+  SecurityAuditLog,
+  SecurityAuditLogListParams,
+  SecurityAuditLogs,
+  SecurityAuditLogsPage,
+} from './resources/security-audit-logs';
+import {
   EntitySupplementalDocument,
   EntitySupplementalDocumentsPage,
   SupplementalDocumentCreateParams,
@@ -1221,6 +1227,7 @@ export class Increase {
   events: API.Events = new API.Events(this);
   eventSubscriptions: API.EventSubscriptions = new API.EventSubscriptions(this);
   realTimeDecisions: API.RealTimeDecisions = new API.RealTimeDecisions(this);
+  securityAuditLogs: API.SecurityAuditLogs = new API.SecurityAuditLogs(this);
   intrafiAccountEnrollments: API.IntrafiAccountEnrollments = new API.IntrafiAccountEnrollments(this);
   intrafiBalances: API.IntrafiBalances = new API.IntrafiBalances(this);
   intrafiExclusions: API.IntrafiExclusions = new API.IntrafiExclusions(this);
@@ -1282,6 +1289,7 @@ Increase.Exports = Exports;
 Increase.Events = Events;
 Increase.EventSubscriptions = EventSubscriptions;
 Increase.RealTimeDecisions = RealTimeDecisions;
+Increase.SecurityAuditLogs = SecurityAuditLogs;
 Increase.IntrafiAccountEnrollments = IntrafiAccountEnrollments;
 Increase.IntrafiBalances = IntrafiBalances;
 Increase.IntrafiExclusions = IntrafiExclusions;
@@ -1712,6 +1720,13 @@ export declare namespace Increase {
     RealTimeDecisions as RealTimeDecisions,
     type RealTimeDecision as RealTimeDecision,
     type RealTimeDecisionActionParams as RealTimeDecisionActionParams,
+  };
+
+  export {
+    SecurityAuditLogs as SecurityAuditLogs,
+    type SecurityAuditLog as SecurityAuditLog,
+    type SecurityAuditLogsPage as SecurityAuditLogsPage,
+    type SecurityAuditLogListParams as SecurityAuditLogListParams,
   };
 
   export {

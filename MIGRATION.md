@@ -116,6 +116,7 @@ client.example.list(undefined, { headers: { ... } });
 - `client.exports.list()`
 - `client.events.list()`
 - `client.eventSubscriptions.list()`
+- `client.securityAuditLogs.list()`
 - `client.intrafiAccountEnrollments.list()`
 - `client.intrafiExclusions.list()`
 - `client.cardTokens.list()`
