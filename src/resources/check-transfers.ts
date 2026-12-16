@@ -459,14 +459,14 @@ export namespace CheckTransfer {
     note: string | null;
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion
-     * of the check.
+     * Identifies who the check is payable to. Each element represents a line. The
+     * lines are printed in the Pay to the Order Of section of the check.
      */
     payee: Array<PhysicalCheck.Payee>;
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the
-     * check.
+     * Identifies who is paying the check. Each element represents a line. The lines
+     * are printed in the top-left corner of the check.
      */
     payer: Array<PhysicalCheck.Payer>;
 
@@ -568,17 +568,17 @@ export namespace CheckTransfer {
      */
     export interface ReturnAddress {
       /**
-       * The city of the check's destination.
+       * The city of the return address.
        */
       city: string;
 
       /**
-       * The street address of the check's destination.
+       * The first line of the return address.
        */
       line1: string;
 
       /**
-       * The second line of the address of the check's destination.
+       * The second line of the return address.
        */
       line2: string | null;
 
@@ -594,12 +594,12 @@ export namespace CheckTransfer {
       phone: string | null;
 
       /**
-       * The postal code of the check's destination.
+       * The postal code of the return address.
        */
       postal_code: string;
 
       /**
-       * The state of the check's destination.
+       * The state of the return address.
        */
       state: string;
     }
@@ -900,16 +900,15 @@ export namespace CheckTransferCreateParams {
     memo: string;
 
     /**
-     * The payee of the check. This will be printed in the Pay to the Order Of portion
-     * of the check. This should be an array of up to 4 elements, each of which
-     * represents a line of the payee.
+     * Identifies who the check is payable to. Each element represents a line. The
+     * lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+     * can be provided.
      */
     payee: Array<PhysicalCheck.Payee>;
 
     /**
-     * The payer of the check. This will be printed on the top-left portion of the
-     * check. This should be an array of up to 4 elements, each of which represents a
-     * line of the payer.
+     * Identifies who is paying the check. Each element represents a line. The lines
+     * are printed in the top-left corner of the check. Up to 4 lines can be provided.
      */
     payer: Array<PhysicalCheck.Payer>;
 
@@ -1017,14 +1016,14 @@ export namespace CheckTransferCreateParams {
 
     export interface Payee {
       /**
-       * The contents of the line.
+       * The contents of the line. The content will not wrap.
        */
       contents: string;
     }
 
     export interface Payer {
       /**
-       * The contents of the line.
+       * The contents of the line. The content will not wrap.
        */
       contents: string;
     }

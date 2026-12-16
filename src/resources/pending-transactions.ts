@@ -1098,6 +1098,13 @@ export namespace PendingTransaction {
             | null;
 
           /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          fleet: Visa.Fleet | null;
+
+          /**
            * The method used to enter the cardholder's primary account number and card
            * expiration date.
            *
@@ -1195,6 +1202,25 @@ export namespace PendingTransaction {
             | 'contactless_only'
             | 'no_capability'
             | null;
+        }
+
+        export namespace Visa {
+          /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          export interface Fleet {
+            /**
+             * The driver or vehicle identifier entered at the terminal.
+             */
+            driver_or_vehicle_identifier: string | null;
+
+            /**
+             * The odometer reading entered at the terminal.
+             */
+            odometer_reading: number | null;
+          }
         }
       }
 

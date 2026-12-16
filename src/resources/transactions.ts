@@ -224,6 +224,10 @@ export namespace Transaction {
      *   `loan_purchase` object.
      * - `loan_distribution` - Loan Distribution: details will be under the
      *   `loan_distribution` object.
+     * - `loan_draw` - Loan Draw Account Settlement: details will be under the
+     *   `loan_draw` object.
+     * - `loan_payment` - Loan Payment Account Settlement: details will be under the
+     *   `loan_payment` object.
      * - `other` - The Transaction was made for an undocumented or deprecated reason.
      */
     category:
@@ -271,6 +275,8 @@ export namespace Transaction {
       | 'sepa_instant_transfer_acceptance'
       | 'loan_purchase'
       | 'loan_distribution'
+      | 'loan_draw'
+      | 'loan_payment'
       | 'other';
 
     /**
@@ -573,6 +579,20 @@ export namespace Transaction {
      * receivables.
      */
     loan_distribution?: Source.LoanDistribution | null;
+
+    /**
+     * A Loan Draw Account Settlement object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+     * Settlement is created when a Loan Draw deposits funds into an Account.
+     */
+    loan_draw?: { [key: string]: unknown } | null;
+
+    /**
+     * A Loan Payment Account Settlement object. This field will be present in the JSON
+     * response if and only if `category` is equal to `loan_payment`. A Loan Payment
+     * Account Settlement is created when a Loan Payment moves funds out of an Account.
+     */
+    loan_payment?: { [key: string]: unknown } | null;
 
     /**
      * A Loan Purchase Offer Purchase object. This field will be present in the JSON
@@ -1803,6 +1823,13 @@ export namespace Transaction {
             | null;
 
           /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          fleet: Visa.Fleet | null;
+
+          /**
            * The method used to enter the cardholder's primary account number and card
            * expiration date.
            *
@@ -1900,6 +1927,25 @@ export namespace Transaction {
             | 'contactless_only'
             | 'no_capability'
             | null;
+        }
+
+        export namespace Visa {
+          /**
+           * Fleet details reported by the merchant with the authorization request. The
+           * quantity and type of fuel are not known until fueling completes and are reported
+           * on the Card Fuel Confirmation and Card Settlement.
+           */
+          export interface Fleet {
+            /**
+             * The driver or vehicle identifier entered at the terminal.
+             */
+            driver_or_vehicle_identifier: string | null;
+
+            /**
+             * The odometer reading entered at the terminal.
+             */
+            odometer_reading: number | null;
+          }
         }
       }
 
@@ -6833,6 +6879,8 @@ export namespace TransactionListParams {
       | 'sepa_instant_transfer_acceptance'
       | 'loan_purchase'
       | 'loan_distribution'
+      | 'loan_draw'
+      | 'loan_payment'
       | 'other'
     >;
   }
