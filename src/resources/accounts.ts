@@ -186,11 +186,6 @@ export interface Account {
   interest_rate: string;
 
   /**
-   * The Account's loan-related information, if the Account is a loan account.
-   */
-  loan: Account.Loan | null;
-
-  /**
    * The name you choose for the Account.
    */
   name: string;
@@ -218,44 +213,6 @@ export interface Account {
   [k: string]: unknown;
 }
 
-export namespace Account {
-  /**
-   * The Account's loan-related information, if the Account is a loan account.
-   */
-  export interface Loan {
-    /**
-     * The maximum amount of money that can be borrowed on the Account.
-     */
-    credit_limit: number;
-
-    /**
-     * The number of days after the statement date that the Account can be past due
-     * before being considered delinquent.
-     */
-    grace_period_days: number;
-
-    /**
-     * The date on which the loan matures.
-     */
-    maturity_date: string | null;
-
-    /**
-     * The day of the month on which the loan statement is generated.
-     */
-    statement_day_of_month: number;
-
-    /**
-     * The type of payment for the loan.
-     *
-     * - `balance` - The borrower must pay the full balance of the loan at the end of
-     *   the statement period.
-     */
-    statement_payment_type: 'balance';
-
-    [k: string]: unknown;
-  }
-}
-
 /**
  * Represents a request to look up the balance of an Account at a given point in
  * time.
@@ -279,56 +236,12 @@ export interface BalanceLookup {
   current_balance: number;
 
   /**
-   * The loan balances for the Account.
-   */
-  loan: BalanceLookup.Loan | null;
-
-  /**
    * A constant representing the object's type. For this resource it will always be
    * `balance_lookup`.
    */
   type: 'balance_lookup';
 
   [k: string]: unknown;
-}
-
-export namespace BalanceLookup {
-  /**
-   * The loan balances for the Account.
-   */
-  export interface Loan {
-    /**
-     * The fees on the loan that are due and unpaid.
-     */
-    due_fees: number | null;
-
-    /**
-     * The interest on the loan that is due and unpaid.
-     */
-    due_interest: number | null;
-
-    /**
-     * The principal on the loan that is due and unpaid.
-     */
-    due_principal: number | null;
-
-    /**
-     * The fees on the loan that are not yet due.
-     */
-    not_due_fees: number | null;
-
-    /**
-     * The interest on the loan that is not yet due.
-     */
-    not_due_interest: number | null;
-
-    /**
-     * The principal on the loan that is not yet due.
-     */
-    not_due_principal: number | null;
-
-    [k: string]: unknown;
-  }
 }
 
 export interface AccountCreateParams {
@@ -358,9 +271,9 @@ export interface AccountCreateParams {
   informational_entity_id?: string;
 
   /**
-   * The loan details for the account.
+   * The Loan that will fund the Account. Required if `funding` is `loan`.
    */
-  loan?: AccountCreateParams.Loan;
+  loan?: { [key: string]: unknown };
 
   /**
    * The identifier for the Program that this Account falls under. Required if your
@@ -372,68 +285,13 @@ export interface AccountCreateParams {
   [k: string]: unknown;
 }
 
-export namespace AccountCreateParams {
-  /**
-   * The loan details for the account.
-   */
-  export interface Loan {
-    /**
-     * The maximum amount of money that can be drawn from the Account.
-     */
-    credit_limit: number;
-
-    /**
-     * The number of days after the statement date that the Account can be past due
-     * before being considered delinquent.
-     */
-    grace_period_days?: number;
-
-    /**
-     * The date on which the loan matures.
-     */
-    maturity_date?: string;
-
-    /**
-     * The day of the month on which the loan statement is generated.
-     */
-    statement_day_of_month?: number;
-
-    /**
-     * The type of statement payment for the account.
-     *
-     * - `balance` - The borrower must pay the full balance of the loan at the end of
-     *   the statement period.
-     */
-    statement_payment_type?: 'balance';
-
-    [k: string]: unknown;
-  }
-}
-
 export interface AccountUpdateParams {
-  /**
-   * The loan details for the account.
-   */
-  loan?: AccountUpdateParams.Loan;
-
   /**
    * The new name of the Account.
    */
   name?: string;
 
   [k: string]: unknown;
-}
-
-export namespace AccountUpdateParams {
-  /**
-   * The loan details for the account.
-   */
-  export interface Loan {
-    /**
-     * The maximum amount of money that can be drawn from the Account.
-     */
-    credit_limit: number;
-  }
 }
 
 export interface AccountListParams extends PageParams {
