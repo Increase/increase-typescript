@@ -2322,10 +2322,14 @@ export namespace CardDispute {
           /**
            * Delivery issue.
            *
-           * - `delayed` - Delayed.
-           * - `delivered_to_wrong_location` - Delivered to wrong location.
+           * - `delayed` - The merchandise was delivered, but after the last expected receipt
+           *   date.
+           * - `delivered_to_wrong_location` - The merchandise was delivered to a location
+           *   other than the one agreed with the merchant.
+           * - `never_delivered` - The merchandise was not delivered by the last expected
+           *   receipt date.
            */
-          delivery_issue: 'delayed' | 'delivered_to_wrong_location';
+          delivery_issue: 'delayed' | 'delivered_to_wrong_location' | 'never_delivered';
 
           /**
            * Last expected receipt at.
@@ -2345,6 +2349,11 @@ export namespace CardDispute {
            * - `prohibited_by_local_law` - Prohibited by local law.
            */
           merchant_resolution_attempted: 'attempted' | 'prohibited_by_local_law';
+
+          /**
+           * Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+           */
+          never_delivered: ConsumerMerchandiseNotReceived.NeverDelivered | null;
 
           /**
            * No cancellation. Present if and only if `cancellation_outcome` is
@@ -2462,6 +2471,11 @@ export namespace CardDispute {
              */
             canceled_at: string;
           }
+
+          /**
+           * Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+           */
+          export interface NeverDelivered {}
 
           /**
            * No cancellation. Present if and only if `cancellation_outcome` is
@@ -4225,10 +4239,14 @@ export namespace CardDisputeCreateParams {
       /**
        * Delivery issue.
        *
-       * - `delayed` - Delayed.
-       * - `delivered_to_wrong_location` - Delivered to wrong location.
+       * - `delayed` - The merchandise was delivered, but after the last expected receipt
+       *   date.
+       * - `delivered_to_wrong_location` - The merchandise was delivered to a location
+       *   other than the one agreed with the merchant.
+       * - `never_delivered` - The merchandise was not delivered by the last expected
+       *   receipt date.
        */
-      delivery_issue: 'delayed' | 'delivered_to_wrong_location';
+      delivery_issue: 'delayed' | 'delivered_to_wrong_location' | 'never_delivered';
 
       /**
        * Last expected receipt at.
@@ -4270,6 +4288,11 @@ export namespace CardDisputeCreateParams {
        * `merchant_cancellation`.
        */
       merchant_cancellation?: ConsumerMerchandiseNotReceived.MerchantCancellation;
+
+      /**
+       * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+       */
+      never_delivered?: ConsumerMerchandiseNotReceived.NeverDelivered;
 
       /**
        * No cancellation. Required if and only if `cancellation_outcome` is
@@ -4384,6 +4407,11 @@ export namespace CardDisputeCreateParams {
          */
         canceled_at: string;
       }
+
+      /**
+       * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+       */
+      export interface NeverDelivered {}
 
       /**
        * No cancellation. Required if and only if `cancellation_outcome` is
@@ -6113,10 +6141,14 @@ export namespace CardDisputeSubmitUserSubmissionParams {
         /**
          * Delivery issue.
          *
-         * - `delayed` - Delayed.
-         * - `delivered_to_wrong_location` - Delivered to wrong location.
+         * - `delayed` - The merchandise was delivered, but after the last expected receipt
+         *   date.
+         * - `delivered_to_wrong_location` - The merchandise was delivered to a location
+         *   other than the one agreed with the merchant.
+         * - `never_delivered` - The merchandise was not delivered by the last expected
+         *   receipt date.
          */
-        delivery_issue: 'delayed' | 'delivered_to_wrong_location';
+        delivery_issue: 'delayed' | 'delivered_to_wrong_location' | 'never_delivered';
 
         /**
          * Last expected receipt at.
@@ -6158,6 +6190,11 @@ export namespace CardDisputeSubmitUserSubmissionParams {
          * `merchant_cancellation`.
          */
         merchant_cancellation?: ConsumerMerchandiseNotReceived.MerchantCancellation;
+
+        /**
+         * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+         */
+        never_delivered?: ConsumerMerchandiseNotReceived.NeverDelivered;
 
         /**
          * No cancellation. Required if and only if `cancellation_outcome` is
@@ -6272,6 +6309,11 @@ export namespace CardDisputeSubmitUserSubmissionParams {
            */
           canceled_at: string;
         }
+
+        /**
+         * Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+         */
+        export interface NeverDelivered {}
 
         /**
          * No cancellation. Required if and only if `cancellation_outcome` is

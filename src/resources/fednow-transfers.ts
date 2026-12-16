@@ -439,6 +439,8 @@ export namespace FednowTransfer {
      *   invalid. Corresponds to the FedNow reason code `BE07`.
      * - `timeout` - There was a timeout processing the transfer. Corresponds to the
      *   FedNow reason code `E997`.
+     * - `instructed_agent_signed_off` - The destination financial institution is
+     *   currently signed off of FedNow. Corresponds to the FedNow reason code `E998`.
      * - `processing_error` - The transfer was rejected due to an internal Increase
      *   issue. We have been notified.
      * - `other` - Some other error or issue has occurred.
@@ -457,6 +459,7 @@ export namespace FednowTransfer {
       | 'invalid_creditor_address'
       | 'invalid_debtor_address'
       | 'timeout'
+      | 'instructed_agent_signed_off'
       | 'processing_error'
       | 'other';
 
