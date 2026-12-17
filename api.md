@@ -649,6 +649,17 @@ Methods:
 - <code title="get /real_time_decisions/{real_time_decision_id}">client.realTimeDecisions.<a href="./src/resources/real-time-decisions.ts">retrieve</a>(realTimeDecisionID) -> RealTimeDecision</code>
 - <code title="post /real_time_decisions/{real_time_decision_id}/action">client.realTimeDecisions.<a href="./src/resources/real-time-decisions.ts">action</a>(realTimeDecisionID, { ...params }) -> RealTimeDecision</code>
 
+# SecurityAuditLogs
+
+Types:
+
+- <code><a href="./src/resources/security-audit-logs.ts">SecurityAuditLog</a></code>
+
+Methods:
+
+- <code title="get /security_audit_logs/{security_audit_log_id}">client.securityAuditLogs.<a href="./src/resources/security-audit-logs.ts">retrieve</a>(securityAuditLogID) -> SecurityAuditLog</code>
+- <code title="get /security_audit_logs">client.securityAuditLogs.<a href="./src/resources/security-audit-logs.ts">list</a>({ ...params }) -> SecurityAuditLogsPage</code>
+
 # IntrafiAccountEnrollments
 
 Types:
