@@ -352,6 +352,12 @@ export {
   type RoutingNumberListParams,
   type RoutingNumberListResponsesPage,
 } from './routing-numbers';
+export {
+  SecurityAuditLogs,
+  type SecurityAuditLog,
+  type SecurityAuditLogListParams,
+  type SecurityAuditLogsPage,
+} from './security-audit-logs';
 export { Simulations } from './simulations/simulations';
 export {
   SupplementalDocuments,
