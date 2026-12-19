@@ -467,11 +467,14 @@ export namespace Entity {
       category: 'us_employer_identification_number' | 'other';
 
       /**
+       * The date the legal identifier was issued.
+       */
+      issued_on: string | null;
+
+      /**
        * The legal identifier itself.
        */
       value: string;
-
-      [k: string]: unknown;
     }
   }
 
@@ -1893,7 +1896,12 @@ export namespace EntityCreateParams {
        */
       category?: 'us_employer_identification_number' | 'other';
 
-      [k: string]: unknown;
+      /**
+       * The date on which the legal identifier was issued. This field isn't required,
+       * but it can be useful to track cases where a US tax identifier is recently
+       * issued.
+       */
+      issued_on?: string;
     }
   }
 
@@ -3334,7 +3342,12 @@ export namespace EntityUpdateParams {
        */
       category?: 'us_employer_identification_number' | 'other';
 
-      [k: string]: unknown;
+      /**
+       * The date on which the legal identifier was issued. This field isn't required,
+       * but it can be useful to track cases where a US tax identifier is recently
+       * issued.
+       */
+      issued_on?: string;
     }
   }
 
