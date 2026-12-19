@@ -192,6 +192,11 @@ export interface Card {
   bin: string;
 
   /**
+   * Details about the specific type of card program the Card was created with.
+   */
+  card_program: Card.CardProgram;
+
+  /**
    * The name of the cardholder. Used to respond to Account Name Inquiry requests
    * from acquirers in Card Validations.
    */
@@ -538,6 +543,201 @@ export namespace Card {
   }
 
   /**
+   * Details about the specific type of card program the Card was created with.
+   */
+  export interface CardProgram {
+    /**
+     * Details for a Commercial Choice Omni card. Present if and only if `program_type`
+     * is equal to `commercial_choice_omni`.
+     */
+    commercial_choice_omni: CardProgram.CommercialChoiceOmni | null;
+
+    /**
+     * Details for a fleet card. Present if and only if `program_type` is equal to
+     * `fleet`.
+     */
+    fleet: CardProgram.Fleet | null;
+
+    /**
+     * The type of card.
+     *
+     * - `corporate_credit` - A corporate credit card.
+     * - `corporate_prepaid` - A corporate prepaid card.
+     * - `business_credit` - A business credit card.
+     * - `business_debit` - A business debit card.
+     * - `consumer_credit` - A consumer credit card.
+     * - `consumer_debit` - A consumer debit card.
+     * - `workplace_benefits_prepaid` - A prepaid card for workplace benefits
+     *   (FSA/HRA).
+     * - `fleet` - A fleet card for managing fuel and vehicle expenses.
+     * - `commercial_choice_omni` - A virtual-only commercial card product for custom
+     *   interchange agreements.
+     * - `employee_benefits_prepaid` - A prepaid card for employee benefits, such as a
+     *   health savings account (HSA).
+     */
+    program_type:
+      | 'corporate_credit'
+      | 'corporate_prepaid'
+      | 'business_credit'
+      | 'business_debit'
+      | 'consumer_credit'
+      | 'consumer_debit'
+      | 'workplace_benefits_prepaid'
+      | 'fleet'
+      | 'commercial_choice_omni'
+      | 'employee_benefits_prepaid';
+  }
+
+  export namespace CardProgram {
+    /**
+     * Details for a Commercial Choice Omni card. Present if and only if `program_type`
+     * is equal to `commercial_choice_omni`.
+     */
+    export interface CommercialChoiceOmni {
+      /**
+       * The interchange rate for the card as a string containing a decimal number. For
+       * example, 2.5% would be represented as "0.025".
+       */
+      rate: string | null;
+    }
+
+    /**
+     * Details for a fleet card. Present if and only if `program_type` is equal to
+     * `fleet`.
+     */
+    export interface Fleet {
+      /**
+       * The data the terminal prompts the cardholder for when the card is used, in
+       * order. If not present, the cardholder is not prompted.
+       */
+      prompts: Array<Fleet.Prompt> | null;
+
+      /**
+       * Restricts what the card can be used to purchase at fuel merchants. If not
+       * present, the card is not restricted.
+       */
+      purchase_restrictions: Fleet.PurchaseRestrictions | null;
+    }
+
+    export namespace Fleet {
+      export interface Prompt {
+        /**
+         * The data to prompt for.
+         *
+         * - `generic_identifier` - A generic identifier. The terminal prompts for "User
+         *   ID".
+         * - `vehicle_identifier` - The identifier of the vehicle.
+         * - `driver_identifier` - The identifier of the driver.
+         * - `odometer_reading` - The odometer reading of the vehicle.
+         * - `trailer_number` - The trailer number.
+         * - `employee_number` - The employee number.
+         * - `work_order_or_purchase_order_number` - The work order or purchase order
+         *   number. Do not use this for cards that are also stored on file with merchants.
+         */
+        category:
+          | 'generic_identifier'
+          | 'vehicle_identifier'
+          | 'driver_identifier'
+          | 'odometer_reading'
+          | 'trailer_number'
+          | 'employee_number'
+          | 'work_order_or_purchase_order_number';
+      }
+
+      /**
+       * Restricts what the card can be used to purchase at fuel merchants. If not
+       * present, the card is not restricted.
+       */
+      export interface PurchaseRestrictions {
+        /**
+         * The categories of products and services the card can be used to purchase.
+         * Purchases in every other category are restricted.
+         */
+        allowed_categories: Array<PurchaseRestrictions.AllowedCategory>;
+
+        /**
+         * The grades of gasoline the card can be used to purchase. If not present, every
+         * grade is allowed.
+         */
+        allowed_gasoline_grades: Array<PurchaseRestrictions.AllowedGasolineGrade> | null;
+      }
+
+      export namespace PurchaseRestrictions {
+        export interface AllowedCategory {
+          /**
+           * The category that is allowed.
+           *
+           * - `gasoline` - Dispensed gasoline, including ethanol blends.
+           * - `diesel` - Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+           *   heating oil.
+           * - `off_road_fuel` - Dispensed off-road fuels, such as non-taxable gasoline and
+           *   diesel and reefer fuel.
+           * - `electric_vehicle_charging` - Electric vehicle charging.
+           * - `natural_gas` - Dispensed compressed or liquefied natural gas, including
+           *   hydrogen blends.
+           * - `kerosene` - Dispensed kerosene.
+           * - `aviation_fuel` - Aviation fuels.
+           * - `marine_fuel` - Marine fuels.
+           * - `packaged_fuel` - Packaged fuels sold in bulk, including containers of diesel
+           *   exhaust fluid.
+           * - `vehicle_products_and_services` - Vehicle products and services, such as motor
+           *   oil, car washes, and repairs.
+           * - `aviation_products_and_services` - Aviation products and services.
+           * - `marine_products_and_services` - Marine products and services.
+           * - `merchandise` - General merchandise.
+           * - `store_services` - Store services.
+           * - `tobacco` - Tobacco products.
+           * - `alcohol` - Alcohol.
+           * - `food` - Food and non-alcoholic beverages.
+           * - `lottery` - Lottery tickets.
+           * - `money_orders` - Money orders.
+           * - `health_and_beauty` - Health and beauty care products.
+           * - `general_publications` - General publications, such as newspapers and
+           *   magazines.
+           * - `prepaid_and_bill_pay` - Prepaid cards and bill payments.
+           * - `cannabinoids` - Cannabinoid products.
+           */
+          category:
+            | 'gasoline'
+            | 'diesel'
+            | 'off_road_fuel'
+            | 'electric_vehicle_charging'
+            | 'natural_gas'
+            | 'kerosene'
+            | 'aviation_fuel'
+            | 'marine_fuel'
+            | 'packaged_fuel'
+            | 'vehicle_products_and_services'
+            | 'aviation_products_and_services'
+            | 'marine_products_and_services'
+            | 'merchandise'
+            | 'store_services'
+            | 'tobacco'
+            | 'alcohol'
+            | 'food'
+            | 'lottery'
+            | 'money_orders'
+            | 'health_and_beauty'
+            | 'general_publications'
+            | 'prepaid_and_bill_pay'
+            | 'cannabinoids';
+        }
+
+        export interface AllowedGasolineGrade {
+          /**
+           * The grade of gasoline that is allowed.
+           *
+           * - `regular` - Regular gasoline, including blends.
+           * - `mid_or_plus` - Mid-grade or plus gasoline, including blends.
+           * - `premium_or_super` - Premium or super gasoline, including blends.
+           */
+          grade: 'regular' | 'mid_or_plus' | 'premium_or_super';
+        }
+      }
+    }
+  }
+
+  /**
    * The name of the cardholder. Used to respond to Account Name Inquiry requests
    * from acquirers in Card Validations.
    */
@@ -740,6 +940,11 @@ export interface CardCreateParams {
    * If not provided, the address associated with the account's entity will be used.
    */
   billing_address?: CardCreateParams.BillingAddress;
+
+  /**
+   * Details about the specific type of card program being created.
+   */
+  card_program?: CardCreateParams.CardProgram;
 
   /**
    * The name of the cardholder. Used to respond to Account Name Inquiry requests
@@ -1048,6 +1253,205 @@ export namespace CardCreateParams {
      * The second line of the billing address.
      */
     line2?: string;
+  }
+
+  /**
+   * Details about the specific type of card program being created.
+   */
+  export interface CardProgram {
+    /**
+     * The type of card to create.
+     *
+     * - `corporate_credit` - A corporate credit card.
+     * - `corporate_prepaid` - A corporate prepaid card.
+     * - `business_credit` - A business credit card.
+     * - `business_debit` - A business debit card.
+     * - `consumer_credit` - A consumer credit card.
+     * - `consumer_debit` - A consumer debit card.
+     * - `workplace_benefits_prepaid` - A prepaid card for workplace benefits
+     *   (FSA/HRA).
+     * - `fleet` - A fleet card for managing fuel and vehicle expenses.
+     * - `commercial_choice_omni` - A virtual-only commercial card product for custom
+     *   interchange agreements.
+     * - `employee_benefits_prepaid` - A prepaid card for employee benefits, such as a
+     *   health savings account (HSA).
+     */
+    program_type:
+      | 'corporate_credit'
+      | 'corporate_prepaid'
+      | 'business_credit'
+      | 'business_debit'
+      | 'consumer_credit'
+      | 'consumer_debit'
+      | 'workplace_benefits_prepaid'
+      | 'fleet'
+      | 'commercial_choice_omni'
+      | 'employee_benefits_prepaid';
+
+    /**
+     * Details for a Commercial Choice Omni card. Required if `program_type` is equal
+     * to `commercial_choice_omni`.
+     */
+    commercial_choice_omni?: CardProgram.CommercialChoiceOmni;
+
+    /**
+     * Details for a fleet card. Required if `program_type` is equal to `fleet`.
+     */
+    fleet?: CardProgram.Fleet;
+  }
+
+  export namespace CardProgram {
+    /**
+     * Details for a Commercial Choice Omni card. Required if `program_type` is equal
+     * to `commercial_choice_omni`.
+     */
+    export interface CommercialChoiceOmni {
+      /**
+       * The interchange rate for the card as a string containing a decimal number. For
+       * example, 2.5% would be represented as "0.025". The rate must be one of the rates
+       * set up for your program, and is required if your program has more than one.
+       */
+      rate?: string;
+    }
+
+    /**
+     * Details for a fleet card. Required if `program_type` is equal to `fleet`.
+     */
+    export interface Fleet {
+      /**
+       * The data the terminal prompts the cardholder for when the card is used, in
+       * order. The cardholder enters each value as digits and can skip a prompt. If not
+       * provided, the cardholder is not prompted.
+       */
+      prompts?: Array<Fleet.Prompt>;
+
+      /**
+       * Restricts what the card can be used to purchase at fuel merchants. The
+       * restrictions are enforced by terminals that support Visa Fleet chip cards. If
+       * not provided, the card is not restricted.
+       */
+      purchase_restrictions?: Fleet.PurchaseRestrictions;
+    }
+
+    export namespace Fleet {
+      export interface Prompt {
+        /**
+         * The data to prompt for. Each category can only be prompted for once, and only
+         * one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+         * be prompted for.
+         *
+         * - `generic_identifier` - A generic identifier. The terminal prompts for "User
+         *   ID".
+         * - `vehicle_identifier` - The identifier of the vehicle.
+         * - `driver_identifier` - The identifier of the driver.
+         * - `odometer_reading` - The odometer reading of the vehicle.
+         * - `trailer_number` - The trailer number.
+         * - `employee_number` - The employee number.
+         * - `work_order_or_purchase_order_number` - The work order or purchase order
+         *   number. Do not use this for cards that are also stored on file with merchants.
+         */
+        category:
+          | 'generic_identifier'
+          | 'vehicle_identifier'
+          | 'driver_identifier'
+          | 'odometer_reading'
+          | 'trailer_number'
+          | 'employee_number'
+          | 'work_order_or_purchase_order_number';
+      }
+
+      /**
+       * Restricts what the card can be used to purchase at fuel merchants. The
+       * restrictions are enforced by terminals that support Visa Fleet chip cards. If
+       * not provided, the card is not restricted.
+       */
+      export interface PurchaseRestrictions {
+        /**
+         * The categories of products and services the card can be used to purchase.
+         * Purchases in every other category are restricted.
+         */
+        allowed_categories: Array<PurchaseRestrictions.AllowedCategory>;
+
+        /**
+         * The grades of gasoline the card can be used to purchase. Requires `gasoline` to
+         * be an allowed category. If not provided, every grade is allowed.
+         */
+        allowed_gasoline_grades?: Array<PurchaseRestrictions.AllowedGasolineGrade>;
+      }
+
+      export namespace PurchaseRestrictions {
+        export interface AllowedCategory {
+          /**
+           * The category that is allowed.
+           *
+           * - `gasoline` - Dispensed gasoline, including ethanol blends.
+           * - `diesel` - Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+           *   heating oil.
+           * - `off_road_fuel` - Dispensed off-road fuels, such as non-taxable gasoline and
+           *   diesel and reefer fuel.
+           * - `electric_vehicle_charging` - Electric vehicle charging.
+           * - `natural_gas` - Dispensed compressed or liquefied natural gas, including
+           *   hydrogen blends.
+           * - `kerosene` - Dispensed kerosene.
+           * - `aviation_fuel` - Aviation fuels.
+           * - `marine_fuel` - Marine fuels.
+           * - `packaged_fuel` - Packaged fuels sold in bulk, including containers of diesel
+           *   exhaust fluid.
+           * - `vehicle_products_and_services` - Vehicle products and services, such as motor
+           *   oil, car washes, and repairs.
+           * - `aviation_products_and_services` - Aviation products and services.
+           * - `marine_products_and_services` - Marine products and services.
+           * - `merchandise` - General merchandise.
+           * - `store_services` - Store services.
+           * - `tobacco` - Tobacco products.
+           * - `alcohol` - Alcohol.
+           * - `food` - Food and non-alcoholic beverages.
+           * - `lottery` - Lottery tickets.
+           * - `money_orders` - Money orders.
+           * - `health_and_beauty` - Health and beauty care products.
+           * - `general_publications` - General publications, such as newspapers and
+           *   magazines.
+           * - `prepaid_and_bill_pay` - Prepaid cards and bill payments.
+           * - `cannabinoids` - Cannabinoid products.
+           */
+          category:
+            | 'gasoline'
+            | 'diesel'
+            | 'off_road_fuel'
+            | 'electric_vehicle_charging'
+            | 'natural_gas'
+            | 'kerosene'
+            | 'aviation_fuel'
+            | 'marine_fuel'
+            | 'packaged_fuel'
+            | 'vehicle_products_and_services'
+            | 'aviation_products_and_services'
+            | 'marine_products_and_services'
+            | 'merchandise'
+            | 'store_services'
+            | 'tobacco'
+            | 'alcohol'
+            | 'food'
+            | 'lottery'
+            | 'money_orders'
+            | 'health_and_beauty'
+            | 'general_publications'
+            | 'prepaid_and_bill_pay'
+            | 'cannabinoids';
+        }
+
+        export interface AllowedGasolineGrade {
+          /**
+           * The grade of gasoline that is allowed.
+           *
+           * - `regular` - Regular gasoline, including blends.
+           * - `mid_or_plus` - Mid-grade or plus gasoline, including blends.
+           * - `premium_or_super` - Premium or super gasoline, including blends.
+           */
+          grade: 'regular' | 'mid_or_plus' | 'premium_or_super';
+        }
+      }
+    }
   }
 
   /**

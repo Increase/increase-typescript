@@ -47,6 +47,17 @@ describe('resource cards', () => {
         state: 'x',
         line2: 'x',
       },
+      card_program: {
+        program_type: 'corporate_credit',
+        commercial_choice_omni: { rate: '-16699' },
+        fleet: {
+          prompts: [{ category: 'generic_identifier' }],
+          purchase_restrictions: {
+            allowed_categories: [{ category: 'gasoline' }],
+            allowed_gasoline_grades: [{ grade: 'regular' }],
+          },
+        },
+      },
       cardholder_name: {
         first: 'x',
         last: 'x',
