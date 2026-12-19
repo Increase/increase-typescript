@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.612.0](https://github.com/Increase/increase-typescript/compare/v0.611.0...v0.612.0) (2026-12-19)
+
+
+### Features
+
+* **api:** api update ([#1722](https://github.com/Increase/increase-typescript/issues/1722)) ([04537db](https://github.com/Increase/increase-typescript/commit/04537db6de7c2a24e3be30aabfde919fac3773ac))
+
 ## [0.611.0](https://github.com/Increase/increase-typescript/compare/v0.610.0...v0.611.0) (2026-12-16)
 
 
