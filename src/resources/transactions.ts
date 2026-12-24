@@ -220,6 +220,9 @@ export namespace Transaction {
      *   `uk_faster_payment_system_transfer_acceptance` object.
      * - `sepa_instant_transfer_acceptance` - SEPA Instant Transfer Acceptance: details
      *   will be under the `sepa_instant_transfer_acceptance` object.
+     * - `uk_faster_payment_system_transfer_return` - UK Faster Payment System Transfer
+     *   Return: details will be under the `uk_faster_payment_system_transfer_return`
+     *   object.
      * - `loan_purchase` - Loan Purchase Offer Purchase: details will be under the
      *   `loan_purchase` object.
      * - `loan_distribution` - Loan Distribution: details will be under the
@@ -273,6 +276,7 @@ export namespace Transaction {
       | 'blockchain_offramp_transfer_settlement'
       | 'uk_faster_payment_system_transfer_acceptance'
       | 'sepa_instant_transfer_acceptance'
+      | 'uk_faster_payment_system_transfer_return'
       | 'loan_purchase'
       | 'loan_distribution'
       | 'loan_draw'
@@ -655,6 +659,15 @@ export namespace Transaction {
      * from Increase is accepted by the recipient's bank.
      */
     uk_faster_payment_system_transfer_acceptance?: Source.UkFasterPaymentSystemTransferAcceptance | null;
+
+    /**
+     * An UK Faster Payment System Transfer Return object. This field will be present
+     * in the JSON response if and only if `category` is equal to
+     * `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+     * Return is created when a UK Faster Payment System Transfer sent from Increase is
+     * returned by the recipient's bank after it was accepted.
+     */
+    uk_faster_payment_system_transfer_return?: Source.UkFasterPaymentSystemTransferReturn | null;
 
     /**
      * A Wire Transfer Intention object. This field will be present in the JSON
@@ -7001,6 +7014,28 @@ export namespace Transaction {
     }
 
     /**
+     * An UK Faster Payment System Transfer Return object. This field will be present
+     * in the JSON response if and only if `category` is equal to
+     * `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+     * Return is created when a UK Faster Payment System Transfer sent from Increase is
+     * returned by the recipient's bank after it was accepted.
+     */
+    export interface UkFasterPaymentSystemTransferReturn {
+      /**
+       * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+       * the recipient's bank returned the transfer.
+       */
+      returned_at: string;
+
+      /**
+       * The returned amount in USD cents.
+       */
+      settlement_amount: number;
+
+      [k: string]: unknown;
+    }
+
+    /**
      * A Wire Transfer Intention object. This field will be present in the JSON
      * response if and only if `category` is equal to `wire_transfer_intention`. A Wire
      * Transfer initiated via Increase and sent to a different bank.
@@ -7102,6 +7137,7 @@ export namespace TransactionListParams {
       | 'blockchain_offramp_transfer_settlement'
       | 'uk_faster_payment_system_transfer_acceptance'
       | 'sepa_instant_transfer_acceptance'
+      | 'uk_faster_payment_system_transfer_return'
       | 'loan_purchase'
       | 'loan_distribution'
       | 'loan_draw'
