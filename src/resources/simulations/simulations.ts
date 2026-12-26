@@ -108,6 +108,8 @@ import {
   RealTimePaymentsTransferCompleteParams,
   RealTimePaymentsTransfers,
 } from './real-time-payments-transfers';
+import * as SecurityAuditLogsAPI from './security-audit-logs';
+import { SecurityAuditLogs } from './security-audit-logs';
 import * as WireDrawdownRequestsAPI from './wire-drawdown-requests';
 import { WireDrawdownRequestRefuseParams, WireDrawdownRequests } from './wire-drawdown-requests';
 import * as WireTransfersAPI from './wire-transfers';
@@ -177,6 +179,9 @@ export class Simulations extends APIResource {
     this._client,
   );
   exports: ExportsAPI.Exports = new ExportsAPI.Exports(this._client);
+  securityAuditLogs: SecurityAuditLogsAPI.SecurityAuditLogs = new SecurityAuditLogsAPI.SecurityAuditLogs(
+    this._client,
+  );
   cardTokens: CardTokensAPI.CardTokens = new CardTokensAPI.CardTokens(this._client);
 }
 
@@ -218,6 +223,7 @@ Simulations.EntityOnboardingSessions = EntityOnboardingSessions;
 Simulations.Programs = Programs;
 Simulations.AccountStatements = AccountStatements;
 Simulations.Exports = Exports;
+Simulations.SecurityAuditLogs = SecurityAuditLogs;
 Simulations.CardTokens = CardTokens;
 
 export declare namespace Simulations {
@@ -379,6 +385,8 @@ export declare namespace Simulations {
   };
 
   export { Exports as Exports, type ExportCreateParams as ExportCreateParams };
+
+  export { SecurityAuditLogs as SecurityAuditLogs };
 
   export { CardTokens as CardTokens, type CardTokenCreateParams as CardTokenCreateParams };
 }

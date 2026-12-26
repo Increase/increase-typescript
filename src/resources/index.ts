@@ -105,6 +105,7 @@ export {
   type CardUpdateParams,
   type CardListParams,
   type CardCreateDetailsIframeParams,
+  type CardUpdateEncryptedPinParams,
   type CardUpdatePinParams,
   type CardsPage,
 } from './cards';
