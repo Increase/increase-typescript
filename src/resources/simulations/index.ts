@@ -81,6 +81,7 @@ export {
   RealTimePaymentsTransfers,
   type RealTimePaymentsTransferCompleteParams,
 } from './real-time-payments-transfers';
+export { SecurityAuditLogs } from './security-audit-logs';
 export { Simulations } from './simulations';
 export { WireDrawdownRequests, type WireDrawdownRequestRefuseParams } from './wire-drawdown-requests';
 export { WireTransfers } from './wire-transfers';

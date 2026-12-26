@@ -121,6 +121,7 @@ import {
   CardDetailsToken,
   CardIframeURL,
   CardListParams,
+  CardUpdateEncryptedPinParams,
   CardUpdateParams,
   CardUpdatePinParams,
   Cards,
@@ -1344,6 +1345,7 @@ export declare namespace Increase {
     type CardUpdateParams as CardUpdateParams,
     type CardListParams as CardListParams,
     type CardCreateDetailsIframeParams as CardCreateDetailsIframeParams,
+    type CardUpdateEncryptedPinParams as CardUpdateEncryptedPinParams,
     type CardUpdatePinParams as CardUpdatePinParams,
   };
 
