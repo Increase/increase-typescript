@@ -197,6 +197,11 @@ export interface Account {
   program_id: string;
 
   /**
+   * Restrictions on money movement for the Account.
+   */
+  restrictions: Account.Restrictions | null;
+
+  /**
    * The status of the Account.
    *
    * - `closed` - Closed Accounts on which no new activity can occur.
@@ -211,6 +216,31 @@ export interface Account {
   type: 'account';
 
   [k: string]: unknown;
+}
+
+export namespace Account {
+  /**
+   * Restrictions on money movement for the Account.
+   */
+  export interface Restrictions {
+    /**
+     * The kind of money movement restricted.
+     *
+     * - `no_withdrawals` - Money cannot be withdrawn from the Account.
+     * - `no_activity` - New transfers and card authorizations cannot be created.
+     *   Reversals, returns, and previously authorized transactions may still be
+     *   posted.
+     */
+    category: 'no_withdrawals' | 'no_activity';
+
+    /**
+     * The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+     * restriction was put in place.
+     */
+    restricted_at: string;
+
+    [k: string]: unknown;
+  }
 }
 
 /**

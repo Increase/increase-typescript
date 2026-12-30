@@ -140,7 +140,36 @@ export class Cards extends APIResource {
   }
 
   /**
-   * Update a Card's PIN
+   * Set a Card's PIN from a PIN that was encrypted in your end user's browser, so
+   * that the plaintext PIN never passes through your systems. Use the
+   * [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+   * `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin`
+   * can only be submitted once, can only be used with the Card it was encrypted for,
+   * and expires 15 minutes after it is created. This returns the Card rather than
+   * its details, so that the PIN is not sent back to you.
+   *
+   * @example
+   * ```ts
+   * const card = await client.cards.updateEncryptedPin(
+   *   'card_oubs0hwk5rn6knuecxg2',
+   *   { encrypted_pin: 'gV6PRtNPz0DTU0PPQrPnPQ==' },
+   * );
+   * ```
+   */
+  updateEncryptedPin(
+    cardID: string,
+    body: CardUpdateEncryptedPinParams,
+    options?: RequestOptions,
+  ): APIPromise<Card> {
+    return this._client.post(path`/cards/${cardID}/update_encrypted_pin`, { body, ...options });
+  }
+
+  /**
+   * This endpoint is deprecated. Use
+   * [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+   * instead, which accepts a PIN encrypted in your end user's browser with the
+   * [Card PIN encryption library](/documentation/card-pin-encryption), so the
+   * plaintext PIN never passes through your systems.
    *
    * @example
    * ```ts
@@ -1939,6 +1968,14 @@ export interface CardCreateDetailsIframeParams {
   physical_card_id?: string;
 }
 
+export interface CardUpdateEncryptedPinParams {
+  /**
+   * The PIN, encrypted in your end user's browser with the Card PIN encryption
+   * library for this Card. Treat this as an opaque string.
+   */
+  encrypted_pin: string;
+}
+
 export interface CardUpdatePinParams {
   /**
    * The 4-digit PIN for the card, for use with ATMs.
@@ -1957,6 +1994,7 @@ export declare namespace Cards {
     type CardUpdateParams as CardUpdateParams,
     type CardListParams as CardListParams,
     type CardCreateDetailsIframeParams as CardCreateDetailsIframeParams,
+    type CardUpdateEncryptedPinParams as CardUpdateEncryptedPinParams,
     type CardUpdatePinParams as CardUpdatePinParams,
   };
 }

@@ -116,18 +116,26 @@ export interface Event {
    *   created.
    * - `card.created` - Occurs whenever a Card is created.
    * - `card.updated` - Occurs whenever a Card is updated.
-   * - `card_payment.created` - Occurs whenever a Card Payment is created.
-   * - `card_payment.updated` - Occurs whenever a Card Payment is updated.
-   * - `card_purchase_supplement.created` - Occurs whenever a Card Purchase
-   *   Supplement is created.
-   * - `card_profile.created` - Occurs whenever a Card Profile is created.
-   * - `card_profile.updated` - Occurs whenever a Card Profile is updated.
    * - `card_dispute.created` - Occurs whenever a Card Dispute is created.
    * - `card_dispute.updated` - Occurs whenever a Card Dispute is updated.
+   * - `card_payment.created` - Occurs whenever a Card Payment is created.
+   * - `card_payment.updated` - Occurs whenever a Card Payment is updated.
+   * - `card_profile.created` - Occurs whenever a Card Profile is created.
+   * - `card_profile.updated` - Occurs whenever a Card Profile is updated.
+   * - `card_purchase_supplement.created` - Occurs whenever a Card Purchase
+   *   Supplement is created.
+   * - `card_push_transfer.created` - Occurs whenever a Card Push Transfer is
+   *   created.
+   * - `card_push_transfer.updated` - Occurs whenever a Card Push Transfer is
+   *   updated.
+   * - `card_validation.created` - Occurs whenever a Card Validation is created.
+   * - `card_validation.updated` - Occurs whenever a Card Validation is updated.
    * - `check_deposit.created` - Occurs whenever a Check Deposit is created.
    * - `check_deposit.updated` - Occurs whenever a Check Deposit is updated.
    * - `check_transfer.created` - Occurs whenever a Check Transfer is created.
    * - `check_transfer.updated` - Occurs whenever a Check Transfer is updated.
+   * - `checkbook.created` - Occurs whenever a Checkbook is created.
+   * - `checkbook.updated` - Occurs whenever a Checkbook is updated.
    * - `declined_transaction.created` - Occurs whenever a Declined Transaction is
    *   created.
    * - `digital_card_profile.created` - Occurs whenever a Digital Card Profile is
@@ -153,9 +161,9 @@ export interface Event {
    * - `fednow_transfer.created` - Occurs whenever a FedNow Transfer is created.
    * - `fednow_transfer.updated` - Occurs whenever a FedNow Transfer is updated.
    * - `file.created` - Occurs whenever a File is created.
-   * - `group.updated` - Occurs whenever a Group is updated.
    * - `group.heartbeat` - Increase may send webhooks with this category to see if a
    *   webhook endpoint is working properly.
+   * - `group.updated` - Occurs whenever a Group is updated.
    * - `inbound_ach_transfer.created` - Occurs whenever an Inbound ACH Transfer is
    *   created.
    * - `inbound_ach_transfer.updated` - Occurs whenever an Inbound ACH Transfer is
@@ -220,12 +228,6 @@ export interface Event {
    * - `oauth_connection.created` - Occurs whenever an OAuth Connection is created.
    * - `oauth_connection.deactivated` - Occurs whenever an OAuth Connection is
    *   deactivated.
-   * - `card_push_transfer.created` - Occurs whenever a Card Push Transfer is
-   *   created.
-   * - `card_push_transfer.updated` - Occurs whenever a Card Push Transfer is
-   *   updated.
-   * - `card_validation.created` - Occurs whenever a Card Validation is created.
-   * - `card_validation.updated` - Occurs whenever a Card Validation is updated.
    * - `pending_transaction.created` - Occurs whenever a Pending Transaction is
    *   created.
    * - `pending_transaction.updated` - Occurs whenever a Pending Transaction is
@@ -240,36 +242,36 @@ export interface Event {
    * - `physical_check.updated` - Occurs whenever a Physical Check is updated.
    * - `plaid_processor_token.created` - Occurs whenever a Plaid Processor Token is
    *   created.
-   * - `checkbook.created` - Occurs whenever a Checkbook is created.
-   * - `checkbook.updated` - Occurs whenever a Checkbook is updated.
    * - `program.created` - Occurs whenever a Program is created.
    * - `program.updated` - Occurs whenever a Program is updated.
    * - `proof_of_authorization_request.created` - Occurs whenever a Proof of
    *   Authorization Request is created.
    * - `proof_of_authorization_request.updated` - Occurs whenever a Proof of
    *   Authorization Request is updated.
+   * - `real_time_decision.card_authentication_challenge_requested` - Occurs whenever
+   *   a Real-Time Decision is created in response to 3DS authentication challenges.
+   * - `real_time_decision.card_authentication_requested` - Occurs whenever a
+   *   Real-Time Decision is created in response to 3DS authentication.
    * - `real_time_decision.card_authorization_requested` - Occurs whenever a
    *   Real-Time Decision is created in response to a card authorization.
    * - `real_time_decision.card_balance_inquiry_requested` - Occurs whenever a
    *   Real-Time Decision is created in response to a card balance inquiry.
-   * - `real_time_decision.digital_wallet_token_requested` - Occurs whenever a
-   *   Real-Time Decision is created in response to a digital wallet provisioning
-   *   attempt.
    * - `real_time_decision.digital_wallet_authentication_requested` - Occurs whenever
    *   a Real-Time Decision is created in response to a digital wallet requiring
    *   two-factor authentication.
-   * - `real_time_decision.card_authentication_requested` - Occurs whenever a
-   *   Real-Time Decision is created in response to 3DS authentication.
-   * - `real_time_decision.card_authentication_challenge_requested` - Occurs whenever
-   *   a Real-Time Decision is created in response to 3DS authentication challenges.
-   * - `real_time_payments_transfer.created` - Occurs whenever a Real-Time Payments
-   *   Transfer is created.
-   * - `real_time_payments_transfer.updated` - Occurs whenever a Real-Time Payments
-   *   Transfer is updated.
+   * - `real_time_decision.digital_wallet_token_requested` - Occurs whenever a
+   *   Real-Time Decision is created in response to a digital wallet provisioning
+   *   attempt.
    * - `real_time_payments_request_for_payment.created` - Occurs whenever a Real-Time
    *   Payments Request for Payment is created.
    * - `real_time_payments_request_for_payment.updated` - Occurs whenever a Real-Time
    *   Payments Request for Payment is updated.
+   * - `real_time_payments_transfer.created` - Occurs whenever a Real-Time Payments
+   *   Transfer is created.
+   * - `real_time_payments_transfer.updated` - Occurs whenever a Real-Time Payments
+   *   Transfer is updated.
+   * - `security_audit_log.created` - Occurs whenever a Security Audit Log is
+   *   created.
    * - `sepa_instant_transfer.created` - Occurs whenever a SEPA Instant Transfer is
    *   created.
    * - `sepa_instant_transfer.updated` - Occurs whenever a SEPA Instant Transfer is
@@ -311,17 +313,23 @@ export interface Event {
     | 'bookkeeping_entry_set.updated'
     | 'card.created'
     | 'card.updated'
-    | 'card_payment.created'
-    | 'card_payment.updated'
-    | 'card_purchase_supplement.created'
-    | 'card_profile.created'
-    | 'card_profile.updated'
     | 'card_dispute.created'
     | 'card_dispute.updated'
+    | 'card_payment.created'
+    | 'card_payment.updated'
+    | 'card_profile.created'
+    | 'card_profile.updated'
+    | 'card_purchase_supplement.created'
+    | 'card_push_transfer.created'
+    | 'card_push_transfer.updated'
+    | 'card_validation.created'
+    | 'card_validation.updated'
     | 'check_deposit.created'
     | 'check_deposit.updated'
     | 'check_transfer.created'
     | 'check_transfer.updated'
+    | 'checkbook.created'
+    | 'checkbook.updated'
     | 'declined_transaction.created'
     | 'digital_card_profile.created'
     | 'digital_card_profile.updated'
@@ -339,8 +347,8 @@ export interface Event {
     | 'fednow_transfer.created'
     | 'fednow_transfer.updated'
     | 'file.created'
-    | 'group.updated'
     | 'group.heartbeat'
+    | 'group.updated'
     | 'inbound_ach_transfer.created'
     | 'inbound_ach_transfer.updated'
     | 'inbound_ach_transfer_return.created'
@@ -383,10 +391,6 @@ export interface Event {
     | 'lockbox_address.updated'
     | 'oauth_connection.created'
     | 'oauth_connection.deactivated'
-    | 'card_push_transfer.created'
-    | 'card_push_transfer.updated'
-    | 'card_validation.created'
-    | 'card_validation.updated'
     | 'pending_transaction.created'
     | 'pending_transaction.updated'
     | 'physical_card.created'
@@ -396,22 +400,21 @@ export interface Event {
     | 'physical_check.created'
     | 'physical_check.updated'
     | 'plaid_processor_token.created'
-    | 'checkbook.created'
-    | 'checkbook.updated'
     | 'program.created'
     | 'program.updated'
     | 'proof_of_authorization_request.created'
     | 'proof_of_authorization_request.updated'
+    | 'real_time_decision.card_authentication_challenge_requested'
+    | 'real_time_decision.card_authentication_requested'
     | 'real_time_decision.card_authorization_requested'
     | 'real_time_decision.card_balance_inquiry_requested'
-    | 'real_time_decision.digital_wallet_token_requested'
     | 'real_time_decision.digital_wallet_authentication_requested'
-    | 'real_time_decision.card_authentication_requested'
-    | 'real_time_decision.card_authentication_challenge_requested'
-    | 'real_time_payments_transfer.created'
-    | 'real_time_payments_transfer.updated'
+    | 'real_time_decision.digital_wallet_token_requested'
     | 'real_time_payments_request_for_payment.created'
     | 'real_time_payments_request_for_payment.updated'
+    | 'real_time_payments_transfer.created'
+    | 'real_time_payments_transfer.updated'
+    | 'security_audit_log.created'
     | 'sepa_instant_transfer.created'
     | 'sepa_instant_transfer.updated'
     | 'swift_transfer.created'
@@ -495,18 +498,26 @@ export interface UnwrapWebhookEvent {
    *   created.
    * - `card.created` - Occurs whenever a Card is created.
    * - `card.updated` - Occurs whenever a Card is updated.
-   * - `card_payment.created` - Occurs whenever a Card Payment is created.
-   * - `card_payment.updated` - Occurs whenever a Card Payment is updated.
-   * - `card_purchase_supplement.created` - Occurs whenever a Card Purchase
-   *   Supplement is created.
-   * - `card_profile.created` - Occurs whenever a Card Profile is created.
-   * - `card_profile.updated` - Occurs whenever a Card Profile is updated.
    * - `card_dispute.created` - Occurs whenever a Card Dispute is created.
    * - `card_dispute.updated` - Occurs whenever a Card Dispute is updated.
+   * - `card_payment.created` - Occurs whenever a Card Payment is created.
+   * - `card_payment.updated` - Occurs whenever a Card Payment is updated.
+   * - `card_profile.created` - Occurs whenever a Card Profile is created.
+   * - `card_profile.updated` - Occurs whenever a Card Profile is updated.
+   * - `card_purchase_supplement.created` - Occurs whenever a Card Purchase
+   *   Supplement is created.
+   * - `card_push_transfer.created` - Occurs whenever a Card Push Transfer is
+   *   created.
+   * - `card_push_transfer.updated` - Occurs whenever a Card Push Transfer is
+   *   updated.
+   * - `card_validation.created` - Occurs whenever a Card Validation is created.
+   * - `card_validation.updated` - Occurs whenever a Card Validation is updated.
    * - `check_deposit.created` - Occurs whenever a Check Deposit is created.
    * - `check_deposit.updated` - Occurs whenever a Check Deposit is updated.
    * - `check_transfer.created` - Occurs whenever a Check Transfer is created.
    * - `check_transfer.updated` - Occurs whenever a Check Transfer is updated.
+   * - `checkbook.created` - Occurs whenever a Checkbook is created.
+   * - `checkbook.updated` - Occurs whenever a Checkbook is updated.
    * - `declined_transaction.created` - Occurs whenever a Declined Transaction is
    *   created.
    * - `digital_card_profile.created` - Occurs whenever a Digital Card Profile is
@@ -532,9 +543,9 @@ export interface UnwrapWebhookEvent {
    * - `fednow_transfer.created` - Occurs whenever a FedNow Transfer is created.
    * - `fednow_transfer.updated` - Occurs whenever a FedNow Transfer is updated.
    * - `file.created` - Occurs whenever a File is created.
-   * - `group.updated` - Occurs whenever a Group is updated.
    * - `group.heartbeat` - Increase may send webhooks with this category to see if a
    *   webhook endpoint is working properly.
+   * - `group.updated` - Occurs whenever a Group is updated.
    * - `inbound_ach_transfer.created` - Occurs whenever an Inbound ACH Transfer is
    *   created.
    * - `inbound_ach_transfer.updated` - Occurs whenever an Inbound ACH Transfer is
@@ -599,12 +610,6 @@ export interface UnwrapWebhookEvent {
    * - `oauth_connection.created` - Occurs whenever an OAuth Connection is created.
    * - `oauth_connection.deactivated` - Occurs whenever an OAuth Connection is
    *   deactivated.
-   * - `card_push_transfer.created` - Occurs whenever a Card Push Transfer is
-   *   created.
-   * - `card_push_transfer.updated` - Occurs whenever a Card Push Transfer is
-   *   updated.
-   * - `card_validation.created` - Occurs whenever a Card Validation is created.
-   * - `card_validation.updated` - Occurs whenever a Card Validation is updated.
    * - `pending_transaction.created` - Occurs whenever a Pending Transaction is
    *   created.
    * - `pending_transaction.updated` - Occurs whenever a Pending Transaction is
@@ -619,36 +624,36 @@ export interface UnwrapWebhookEvent {
    * - `physical_check.updated` - Occurs whenever a Physical Check is updated.
    * - `plaid_processor_token.created` - Occurs whenever a Plaid Processor Token is
    *   created.
-   * - `checkbook.created` - Occurs whenever a Checkbook is created.
-   * - `checkbook.updated` - Occurs whenever a Checkbook is updated.
    * - `program.created` - Occurs whenever a Program is created.
    * - `program.updated` - Occurs whenever a Program is updated.
    * - `proof_of_authorization_request.created` - Occurs whenever a Proof of
    *   Authorization Request is created.
    * - `proof_of_authorization_request.updated` - Occurs whenever a Proof of
    *   Authorization Request is updated.
+   * - `real_time_decision.card_authentication_challenge_requested` - Occurs whenever
+   *   a Real-Time Decision is created in response to 3DS authentication challenges.
+   * - `real_time_decision.card_authentication_requested` - Occurs whenever a
+   *   Real-Time Decision is created in response to 3DS authentication.
    * - `real_time_decision.card_authorization_requested` - Occurs whenever a
    *   Real-Time Decision is created in response to a card authorization.
    * - `real_time_decision.card_balance_inquiry_requested` - Occurs whenever a
    *   Real-Time Decision is created in response to a card balance inquiry.
-   * - `real_time_decision.digital_wallet_token_requested` - Occurs whenever a
-   *   Real-Time Decision is created in response to a digital wallet provisioning
-   *   attempt.
    * - `real_time_decision.digital_wallet_authentication_requested` - Occurs whenever
    *   a Real-Time Decision is created in response to a digital wallet requiring
    *   two-factor authentication.
-   * - `real_time_decision.card_authentication_requested` - Occurs whenever a
-   *   Real-Time Decision is created in response to 3DS authentication.
-   * - `real_time_decision.card_authentication_challenge_requested` - Occurs whenever
-   *   a Real-Time Decision is created in response to 3DS authentication challenges.
-   * - `real_time_payments_transfer.created` - Occurs whenever a Real-Time Payments
-   *   Transfer is created.
-   * - `real_time_payments_transfer.updated` - Occurs whenever a Real-Time Payments
-   *   Transfer is updated.
+   * - `real_time_decision.digital_wallet_token_requested` - Occurs whenever a
+   *   Real-Time Decision is created in response to a digital wallet provisioning
+   *   attempt.
    * - `real_time_payments_request_for_payment.created` - Occurs whenever a Real-Time
    *   Payments Request for Payment is created.
    * - `real_time_payments_request_for_payment.updated` - Occurs whenever a Real-Time
    *   Payments Request for Payment is updated.
+   * - `real_time_payments_transfer.created` - Occurs whenever a Real-Time Payments
+   *   Transfer is created.
+   * - `real_time_payments_transfer.updated` - Occurs whenever a Real-Time Payments
+   *   Transfer is updated.
+   * - `security_audit_log.created` - Occurs whenever a Security Audit Log is
+   *   created.
    * - `sepa_instant_transfer.created` - Occurs whenever a SEPA Instant Transfer is
    *   created.
    * - `sepa_instant_transfer.updated` - Occurs whenever a SEPA Instant Transfer is
@@ -690,17 +695,23 @@ export interface UnwrapWebhookEvent {
     | 'bookkeeping_entry_set.updated'
     | 'card.created'
     | 'card.updated'
-    | 'card_payment.created'
-    | 'card_payment.updated'
-    | 'card_purchase_supplement.created'
-    | 'card_profile.created'
-    | 'card_profile.updated'
     | 'card_dispute.created'
     | 'card_dispute.updated'
+    | 'card_payment.created'
+    | 'card_payment.updated'
+    | 'card_profile.created'
+    | 'card_profile.updated'
+    | 'card_purchase_supplement.created'
+    | 'card_push_transfer.created'
+    | 'card_push_transfer.updated'
+    | 'card_validation.created'
+    | 'card_validation.updated'
     | 'check_deposit.created'
     | 'check_deposit.updated'
     | 'check_transfer.created'
     | 'check_transfer.updated'
+    | 'checkbook.created'
+    | 'checkbook.updated'
     | 'declined_transaction.created'
     | 'digital_card_profile.created'
     | 'digital_card_profile.updated'
@@ -718,8 +729,8 @@ export interface UnwrapWebhookEvent {
     | 'fednow_transfer.created'
     | 'fednow_transfer.updated'
     | 'file.created'
-    | 'group.updated'
     | 'group.heartbeat'
+    | 'group.updated'
     | 'inbound_ach_transfer.created'
     | 'inbound_ach_transfer.updated'
     | 'inbound_ach_transfer_return.created'
@@ -762,10 +773,6 @@ export interface UnwrapWebhookEvent {
     | 'lockbox_address.updated'
     | 'oauth_connection.created'
     | 'oauth_connection.deactivated'
-    | 'card_push_transfer.created'
-    | 'card_push_transfer.updated'
-    | 'card_validation.created'
-    | 'card_validation.updated'
     | 'pending_transaction.created'
     | 'pending_transaction.updated'
     | 'physical_card.created'
@@ -775,22 +782,21 @@ export interface UnwrapWebhookEvent {
     | 'physical_check.created'
     | 'physical_check.updated'
     | 'plaid_processor_token.created'
-    | 'checkbook.created'
-    | 'checkbook.updated'
     | 'program.created'
     | 'program.updated'
     | 'proof_of_authorization_request.created'
     | 'proof_of_authorization_request.updated'
+    | 'real_time_decision.card_authentication_challenge_requested'
+    | 'real_time_decision.card_authentication_requested'
     | 'real_time_decision.card_authorization_requested'
     | 'real_time_decision.card_balance_inquiry_requested'
-    | 'real_time_decision.digital_wallet_token_requested'
     | 'real_time_decision.digital_wallet_authentication_requested'
-    | 'real_time_decision.card_authentication_requested'
-    | 'real_time_decision.card_authentication_challenge_requested'
-    | 'real_time_payments_transfer.created'
-    | 'real_time_payments_transfer.updated'
+    | 'real_time_decision.digital_wallet_token_requested'
     | 'real_time_payments_request_for_payment.created'
     | 'real_time_payments_request_for_payment.updated'
+    | 'real_time_payments_transfer.created'
+    | 'real_time_payments_transfer.updated'
+    | 'security_audit_log.created'
     | 'sepa_instant_transfer.created'
     | 'sepa_instant_transfer.updated'
     | 'swift_transfer.created'
@@ -858,17 +864,23 @@ export namespace EventListParams {
       | 'bookkeeping_entry_set.updated'
       | 'card.created'
       | 'card.updated'
-      | 'card_payment.created'
-      | 'card_payment.updated'
-      | 'card_purchase_supplement.created'
-      | 'card_profile.created'
-      | 'card_profile.updated'
       | 'card_dispute.created'
       | 'card_dispute.updated'
+      | 'card_payment.created'
+      | 'card_payment.updated'
+      | 'card_profile.created'
+      | 'card_profile.updated'
+      | 'card_purchase_supplement.created'
+      | 'card_push_transfer.created'
+      | 'card_push_transfer.updated'
+      | 'card_validation.created'
+      | 'card_validation.updated'
       | 'check_deposit.created'
       | 'check_deposit.updated'
       | 'check_transfer.created'
       | 'check_transfer.updated'
+      | 'checkbook.created'
+      | 'checkbook.updated'
       | 'declined_transaction.created'
       | 'digital_card_profile.created'
       | 'digital_card_profile.updated'
@@ -886,8 +898,8 @@ export namespace EventListParams {
       | 'fednow_transfer.created'
       | 'fednow_transfer.updated'
       | 'file.created'
-      | 'group.updated'
       | 'group.heartbeat'
+      | 'group.updated'
       | 'inbound_ach_transfer.created'
       | 'inbound_ach_transfer.updated'
       | 'inbound_ach_transfer_return.created'
@@ -930,10 +942,6 @@ export namespace EventListParams {
       | 'lockbox_address.updated'
       | 'oauth_connection.created'
       | 'oauth_connection.deactivated'
-      | 'card_push_transfer.created'
-      | 'card_push_transfer.updated'
-      | 'card_validation.created'
-      | 'card_validation.updated'
       | 'pending_transaction.created'
       | 'pending_transaction.updated'
       | 'physical_card.created'
@@ -943,22 +951,21 @@ export namespace EventListParams {
       | 'physical_check.created'
       | 'physical_check.updated'
       | 'plaid_processor_token.created'
-      | 'checkbook.created'
-      | 'checkbook.updated'
       | 'program.created'
       | 'program.updated'
       | 'proof_of_authorization_request.created'
       | 'proof_of_authorization_request.updated'
+      | 'real_time_decision.card_authentication_challenge_requested'
+      | 'real_time_decision.card_authentication_requested'
       | 'real_time_decision.card_authorization_requested'
       | 'real_time_decision.card_balance_inquiry_requested'
-      | 'real_time_decision.digital_wallet_token_requested'
       | 'real_time_decision.digital_wallet_authentication_requested'
-      | 'real_time_decision.card_authentication_requested'
-      | 'real_time_decision.card_authentication_challenge_requested'
-      | 'real_time_payments_transfer.created'
-      | 'real_time_payments_transfer.updated'
+      | 'real_time_decision.digital_wallet_token_requested'
       | 'real_time_payments_request_for_payment.created'
       | 'real_time_payments_request_for_payment.updated'
+      | 'real_time_payments_transfer.created'
+      | 'real_time_payments_transfer.updated'
+      | 'security_audit_log.created'
       | 'sepa_instant_transfer.created'
       | 'sepa_instant_transfer.updated'
       | 'swift_transfer.created'
