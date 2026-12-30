@@ -336,6 +336,8 @@ export namespace EventSubscription {
      *   created.
      * - `sepa_instant_transfer.updated` - Occurs whenever a SEPA Instant Transfer is
      *   updated.
+     * - `security_audit_log.created` - Occurs whenever a Security Audit Log is
+     *   created.
      * - `swift_transfer.created` - Occurs whenever a Swift Transfer is created.
      * - `swift_transfer.updated` - Occurs whenever a Swift Transfer is updated.
      * - `transaction.created` - Occurs whenever a Transaction is created.
@@ -476,6 +478,7 @@ export namespace EventSubscription {
       | 'real_time_payments_request_for_payment.updated'
       | 'sepa_instant_transfer.created'
       | 'sepa_instant_transfer.updated'
+      | 'security_audit_log.created'
       | 'swift_transfer.created'
       | 'swift_transfer.updated'
       | 'transaction.created'
@@ -722,6 +725,8 @@ export namespace EventSubscriptionCreateParams {
      *   created.
      * - `sepa_instant_transfer.updated` - Occurs whenever a SEPA Instant Transfer is
      *   updated.
+     * - `security_audit_log.created` - Occurs whenever a Security Audit Log is
+     *   created.
      * - `swift_transfer.created` - Occurs whenever a Swift Transfer is created.
      * - `swift_transfer.updated` - Occurs whenever a Swift Transfer is updated.
      * - `transaction.created` - Occurs whenever a Transaction is created.
@@ -862,6 +867,7 @@ export namespace EventSubscriptionCreateParams {
       | 'real_time_payments_request_for_payment.updated'
       | 'sepa_instant_transfer.created'
       | 'sepa_instant_transfer.updated'
+      | 'security_audit_log.created'
       | 'swift_transfer.created'
       | 'swift_transfer.updated'
       | 'transaction.created'
