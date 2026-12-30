@@ -173,6 +173,25 @@ describe('resource cards', () => {
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
+  test('updateEncryptedPin: only required params', async () => {
+    const responsePromise = client.cards.updateEncryptedPin('card_oubs0hwk5rn6knuecxg2', {
+      encrypted_pin: 'gV6PRtNPz0DTU0PPQrPnPQ==',
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('updateEncryptedPin: required and optional params', async () => {
+    await client.cards.updateEncryptedPin('card_oubs0hwk5rn6knuecxg2', {
+      encrypted_pin: 'gV6PRtNPz0DTU0PPQrPnPQ==',
+    });
+  });
+
   test('updatePin: only required params', async () => {
     const responsePromise = client.cards.updatePin('card_oubs0hwk5rn6knuecxg2', { pin: '1234' });
     const rawResponse = await responsePromise.asResponse();

@@ -60,6 +60,7 @@ Methods:
 - <code title="post /cards/{card_id}/create_details_token">client.cards.<a href="./src/resources/cards.ts">createDetailsToken</a>(cardID) -> CardDetailsToken</code>
 - <code title="get /cards/{card_id}/details">client.cards.<a href="./src/resources/cards.ts">details</a>(cardID) -> CardDetails</code>
 - <code title="post /cards/{card_id}/renew">client.cards.<a href="./src/resources/cards.ts">renew</a>(cardID) -> Card</code>
+- <code title="post /cards/{card_id}/update_encrypted_pin">client.cards.<a href="./src/resources/cards.ts">updateEncryptedPin</a>(cardID, { ...params }) -> Card</code>
 - <code title="post /cards/{card_id}/update_pin">client.cards.<a href="./src/resources/cards.ts">updatePin</a>(cardID, { ...params }) -> CardDetails</code>
 
 # CardPayments
@@ -998,6 +999,12 @@ Methods:
 Methods:
 
 - <code title="post /simulations/exports">client.simulations.exports.<a href="./src/resources/simulations/exports.ts">create</a>({ ...params }) -> Export</code>
+
+## SecurityAuditLogs
+
+Methods:
+
+- <code title="post /simulations/security_audit_logs">client.simulations.securityAuditLogs.<a href="./src/resources/simulations/security-audit-logs.ts">create</a>() -> SecurityAuditLog</code>
 
 ## CardTokens
 
